@@ -277,6 +277,29 @@ h3{font-size:17px}
 .gx-top{position:relative;z-index:2;transform-origin:50% 100%;animation:lidLift 5.4s ease-in-out infinite}
 @keyframes lidLift{0%,58%,100%{transform:translateY(0) rotate(0)}
   68%{transform:translateY(-9px) rotate(-2deg)}78%{transform:translateY(-5px) rotate(1.2deg)}88%{transform:translateY(-1px)}}
+.gift.rattle .gx{animation:grat .16s linear infinite}
+@keyframes grat{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,1px) rotate(-1.4deg)}
+  75%{transform:translate(3px,-1px) rotate(1.4deg)}}
+.gift.open .gx{animation:none}
+.gift.open .gx-top{animation:lidFly 1.15s cubic-bezier(.26,-.35,.4,1) forwards}
+@keyframes lidFly{0%{transform:none;opacity:1}
+  14%{transform:translateY(7px) scaleY(.9)}
+  55%{transform:translateY(-126px) rotate(-17deg) scale(.95);opacity:1}
+  100%{transform:translateY(-230px) rotate(-34deg) scale(.8);opacity:0}}
+.gift.open .gx-bot{animation:boxOpen 1.3s var(--eo) forwards}
+@keyframes boxOpen{0%{transform:none;opacity:1}
+  14%{transform:scale(1.08,.9)}
+  34%{transform:scale(.95,1.08)}
+  60%{transform:scale(1,1)}
+  100%{transform:translateY(30px) scale(.62);opacity:0}}
+.gift.open::after{content:"";position:absolute;left:50%;top:52%;width:22px;height:22px;margin:-11px 0 0 -11px;
+  border-radius:50%;z-index:2;pointer-events:none;
+  background:radial-gradient(circle,#fff 0%,rgba(255,236,245,.95) 36%,rgba(243,210,126,.5) 62%,transparent 73%);
+  animation:flashOut 1.2s var(--eo) forwards}
+@keyframes flashOut{0%{transform:scale(.2);opacity:0}
+  18%{transform:scale(3.4);opacity:1}100%{transform:scale(15);opacity:0}}
+.letter.fade{animation:softOut .5s ease forwards}
+@keyframes softOut{to{opacity:0;transform:translateY(-10px)}}
 .gift.tap .gx{animation:gwig .62s var(--eb)}
 @keyframes gwig{0%,100%{transform:none}25%{transform:rotate(-5deg) scale(1.06)}60%{transform:rotate(4deg) scale(1.03)}}
 .qO{color:#c05d89}.qb{color:#fbbcd3}.qs{color:#f09fbf}.qL{color:#f9a9c6}.ql{color:#eb8cb0}
@@ -651,14 +674,17 @@ h3{font-size:17px}
 
 /* ══════════════ 9b. LOCK ══════════════ */
 #lock{position:fixed;inset:0;z-index:72;display:none;flex-direction:column;align-items:center;justify-content:center;
-  gap:12px;padding:calc(22px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));overflow-y:auto;
+  gap:7px;padding:calc(14px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom));overflow-y:auto;
   background:radial-gradient(90% 50% at 50% 6%,rgba(255,255,255,.92),transparent 70%),
     linear-gradient(176deg,#fffdfa,var(--ivory) 52%,#fbe9f1);
   transition:opacity .8s ease,transform 1s var(--eo),filter .8s ease}
-#lock.on{display:flex;animation:lkFade .55s ease both}
+#lock.on{display:flex;animation:lkFade .5s ease both}
+#lock.on .lk-pad-art{animation:lkDrop .95s var(--eb) both,lkSway 3.8s ease-in-out 1s infinite}
+@keyframes lkDrop{from{opacity:0;transform:translateY(-54px) scale(.6) rotate(-18deg)}to{opacity:1;transform:none}}
+#lock.on .lk-card{animation:lkIn .85s var(--eb) .18s both}
 #lock.out{opacity:0;transform:scale(1.2);filter:blur(12px);pointer-events:none}
-@keyframes lkFade{from{opacity:0}to{opacity:1}}
-.lk-pad-art{margin:0;font-family:var(--mono);font-size:clamp(5.1px,1.92vw,7.7px);line-height:.92;
+@keyframes lkFade{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.lk-pad-art{margin:0;font-family:var(--mono);font-size:clamp(4.1px,1.58vw,6.3px);line-height:.92;
   letter-spacing:-.14em;white-space:pre;text-align:center;filter:drop-shadow(0 9px 9px rgba(170,80,120,.24));
   animation:lkSway 3.8s ease-in-out infinite}
 .lk-pad-art i{font-style:normal}
@@ -668,31 +694,45 @@ h3{font-size:17px}
 #lock.ok .lk-pad-art{animation:lkPop .9s var(--eb) both}
 .lk-pad-art.bad{animation:lkShake .44s!important}
 @keyframes lkPop{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-7deg)}100%{transform:scale(1.06) rotate(0)}}
-.lk-card{width:min(94vw,352px);text-align:center;padding:20px 18px 18px;border-radius:24px;
-  background:linear-gradient(170deg,#fffcfd,var(--pk-a) 150%);border:var(--hair);box-shadow:var(--sh2);
-  animation:lkIn .85s var(--eb) both}
+.lk-card{width:min(94vw,352px);text-align:center;padding:15px 16px 14px;border-radius:22px;
+  background:linear-gradient(170deg,#fffcfd,var(--pk-a) 150%);border:var(--hair);box-shadow:var(--sh2)}
 @keyframes lkIn{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
-.lk-card h2{font-size:21px;margin:3px 0 2px}
-.lk-sub{font-size:12.8px;color:var(--muted);margin-bottom:11px}
-.lk-cipher{margin:0 0 13px;padding:11px 10px 9px;border-radius:14px;background:#fff6f9;
-  border:1px dashed rgba(235,170,195,.72)}
-.lk-cipher small{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
-.lk-cipher code{font-family:var(--mono);font-size:clamp(14px,4.4vw,18px);letter-spacing:2.6px;color:var(--rose-d);font-weight:600}
-.lk-dots{display:flex;justify-content:center;gap:9px;margin-bottom:9px}
+.lk-card h2{font-size:20px;margin:2px 0 1px}
+.lk-sub{font-size:12.4px;color:var(--muted);margin-bottom:9px}
+/* การ์ดใบใบ้ที่ผูกมากับกล่อง พลิกดูได้ */
+.tagc{margin:0 0 13px;perspective:900px;cursor:pointer}
+.tagc .tag-in{position:relative;transform-style:preserve-3d;transition:transform .78s var(--eb)}
+.tagc.flip .tag-in{transform:rotateY(180deg)}
+.tagc.nudge .tag-in{animation:tagNudge 1.1s ease-in-out 3}
+@keyframes tagNudge{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg) scale(1.03)}60%{transform:rotate(2.4deg)}}
+.tag-f,.tag-b{border-radius:13px;padding:11px 12px 10px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tag-f{position:relative;background:linear-gradient(165deg,#fffaf2,#fdeccf);border:1px solid #edd3a4;
+  box-shadow:var(--sh1)}
+.tag-f b{display:block;font-size:13px;font-weight:500;color:#8a6a3c}
+.tag-f small{display:block;font-size:11px;color:#b59a6b;margin-top:3px}
+.tag-hole{position:absolute;left:50%;top:5px;width:16px;height:5px;margin-left:-8px;border-radius:99px;
+  background:#e7d2ad;box-shadow:inset 0 1px 1px rgba(0,0,0,.14)}
+.tag-b{position:absolute;inset:0;transform:rotateY(180deg);background:#fff6f9;
+  border:1px dashed rgba(235,170,195,.8);display:flex;flex-direction:column;justify-content:center}
+.tag-b small{font-size:10.5px;color:var(--muted);margin-bottom:4px}
+.tag-b code{font-family:var(--mono);font-size:clamp(9px,2.9vw,12px);letter-spacing:1.3px;
+  color:var(--rose-d);font-weight:600;word-break:break-all;line-height:1.5}
+.lk-dots{display:flex;justify-content:center;gap:8px;margin-bottom:7px}
 .lk-dots i{width:15px;height:19px;border-radius:5px;background:#fff;border:1.4px solid #f0cdda;
   display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--rose-d);
   transition:all .24s var(--eb)}
 .lk-dots i.f{background:linear-gradient(165deg,#fff0f5,var(--rose-l));border-color:var(--rose);transform:translateY(-2px)}
 #lock.bad .lk-dots{animation:lkShake .44s}
 @keyframes lkShake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
-.lk-msg{min-height:20px;font-size:12.6px;color:var(--rose-d);margin-bottom:9px;line-height:1.5}
+.lk-msg{min-height:19px;font-size:12.4px;color:var(--rose-d);margin-bottom:8px;line-height:1.45}
 .lk-msg.g{color:#4a9b74}
-.kpad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:232px;margin:0 auto}
-.kpad button{height:44px;border:none;border-radius:13px;cursor:pointer;font-family:var(--mono);font-size:17px;
+.kpad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:244px;margin:0 auto}
+.kpad button{height:36px;border:none;border-radius:12px;cursor:pointer;font-family:var(--mono);font-size:16px;
   color:var(--ink);background:#fff;box-shadow:0 3px 0 rgba(235,170,195,.5),var(--sh1);transition:transform .12s,box-shadow .12s}
 .kpad button:active{transform:translateY(3px);box-shadow:0 0 0 rgba(235,170,195,.5),var(--sh1)}
 .kpad button.alt{font-size:13px;font-family:var(--sans);color:var(--rose-d);background:#fff4f8}
-.lk-tools{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.kpad button.wide{grid-column:span 2}
+.lk-tools{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 .lk-tools button{border:1px solid #f1cfda;background:#fff;color:var(--rose-d);border-radius:99px;
   padding:8px 15px;font-size:12.6px;cursor:pointer;box-shadow:var(--sh1)}
 .dec{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));width:min(92vw,330px);
@@ -707,6 +747,10 @@ h3{font-size:17px}
 .dec-bar i:nth-child(3){background:#a8dcc0}
 .dec-bar span{margin-left:4px;font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;color:var(--gold-d);text-transform:uppercase}
 .dec-bar button{margin-left:auto;border:none;background:none;color:var(--muted);font-size:17px;line-height:1;cursor:pointer;padding:0 2px}
+.dec-tabs{display:flex;border-bottom:1px solid #f3d6e2;background:#fffafc}
+.dec-tabs button{flex:1;border:none;background:none;padding:9px 6px;font-size:11.6px;color:var(--muted);
+  cursor:pointer;border-bottom:2px solid transparent}
+.dec-tabs button.on{color:var(--rose-d);font-weight:500;border-bottom-color:var(--rose)}
 .dec-body{padding:12px 13px 14px}
 .dec-tbl{display:none;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:9px}
 .dec-tbl.on{display:grid}
@@ -714,12 +758,14 @@ h3{font-size:17px}
   background:#fff5f9;border:1px solid #f6dfe9;color:var(--ink2)}
 .dec-tbl span b{color:var(--rose-d)}
 .dec-row{display:flex;gap:7px;align-items:center}
-.dec-row input{flex:1;min-width:0;font-family:var(--mono);font-size:15px;text-align:center;letter-spacing:3px;
+.dec-row input{flex:1;min-width:0;font-family:var(--mono);font-size:13.4px;text-align:center;letter-spacing:1.4px;
   padding:9px 8px;border-radius:10px;border:1px solid #f0cdda;background:#fff;color:var(--ink);text-transform:uppercase}
 .dec-row input:focus{outline:none;border-color:var(--rose)}
 .dec-row button{border:none;border-radius:10px;padding:10px 13px;font-size:12.6px;cursor:pointer;
   background:linear-gradient(165deg,var(--rose),var(--rose-d));color:#fff;box-shadow:var(--sh1)}
-.dec-out{margin-top:8px;text-align:center;font-family:var(--mono);font-size:23px;color:var(--rose-d);min-height:28px}
+.dec-out{margin-top:8px;text-align:center;font-family:var(--mono);font-size:23px;color:var(--rose-d);
+  min-height:28px;word-break:break-all;line-height:1.3}
+.dec-out.sm{font-size:16px;letter-spacing:1.4px}
 .dec-tape{display:flex;align-items:center;gap:8px;margin-top:7px;padding:7px 9px;border-radius:10px;
   background:#fff5f9;border:1px dashed #f0cdda}
 .dec-tape small{font-size:10.5px;color:var(--muted);white-space:nowrap}
@@ -1664,7 +1710,7 @@ h3{font-size:17px}
   </div>
 </div>
 
-<!-- ══════════════ LOCK: code to open the box ══════════════ -->
+<!-- ══════════════ LOCK: two-step hunt for the code ══════════════ -->
 <div id="lock" aria-hidden="true">
   <pre class="lk-pad-art" id="lkArt" aria-hidden="true"> 
  
@@ -1698,11 +1744,22 @@ h3{font-size:17px}
   <div class="lk-card">
     <div class="kicker rose">locked</div>
     <h2>กล่องนี้ล็อกไว้นะ</h2>
-    <p class="lk-sub">ใส่รหัส 6 ตัวเพื่อเปิด</p>
-    <div class="lk-cipher">
-      <small>รหัสที่เขียนติดไว้ข้างกล่อง</small>
-      <code id="lkCode">32 36 31 31 36 39</code>
+    <p class="lk-sub">กล่องนี้ดื้อหน่อย มันอ่านเลขฐาน 16 เท่านั้น</p>
+
+    <div class="tagc" id="tagc">
+      <div class="tag-in">
+        <div class="tag-f">
+          <span class="tag-hole"></span>
+          <b>มีการ์ดใบเล็กผูกติดมากับกล่อง</b>
+          <small>แตะเพื่อเปิดอ่าน</small>
+        </div>
+        <div class="tag-b">
+          <small>ข้อความบนการ์ด</small>
+          <code id="lkClue"></code>
+        </div>
+      </div>
     </div>
+
     <div class="lk-dots" id="lkDots"></div>
     <div class="lk-msg" id="lkMsg"></div>
     <div class="kpad" id="kpad"></div>
@@ -1715,16 +1772,17 @@ h3{font-size:17px}
 
 <div class="dec" id="dec" aria-hidden="true">
   <div class="dec-bar"><i></i><i></i><i></i><span>decoder.exe</span><button id="decX">&times;</button></div>
+  <div class="dec-tabs">
+    <button class="on" data-m="txt">ถอดเป็นตัวอักษร</button>
+    <button data-m="num">แปลงเลขเป็นฐาน 16</button>
+  </div>
   <div class="dec-body">
     <div class="dec-row">
-      <input id="decIn" maxlength="2" placeholder="เช่น 32" autocomplete="off" inputmode="latin">
+      <input id="decIn" maxlength="60" placeholder="วางเลขจากการ์ดมาทั้งบรรทัด" autocomplete="off">
       <button id="decGo">แปลง</button>
     </div>
     <div class="dec-out" id="decOut">?</div>
-    <div class="dec-tape"><small>ที่แปลงไว้</small><code id="decTape">______</code><button id="decClr">ล้าง</button></div>
-    <button class="dec-more" id="decMore">ดูตารางอ้างอิง</button>
-    <div class="dec-tbl" id="decTbl"></div>
-    <div class="dec-note">พิมพ์ทีละคู่ แล้วเรียงผลลัพธ์ต่อกันให้ครบ 6 ตัว</div>
+    <div class="dec-note" id="decNote">เลขคู่ละตัวอักษร วางมาทั้งบรรทัดได้เลย</div>
   </div>
 </div>
 
@@ -2103,55 +2161,76 @@ async function runLoader(){
   await sleep(380);
   $('#ldrBtn').classList.add('on');
 }
+let opening = false;
 $('#ldrBtn').addEventListener('click', () => {
+  if(opening) return;
+  opening = true;
   Snd.unlock(); Snd.pop();
-  $('#loader').classList.add('out');
-  if(S.unlocked){                       // ปลดล็อกไปแล้ว ไม่ต้องถามรหัสซ้ำ
-    $('#top').classList.add('on');
-    setTimeout(() => { $('#loader').classList.add('gone'); show('intro'); }, 980);
-    return;
-  }
-  setTimeout(() => { $('#loader').classList.add('gone'); openLock(); }, 980);
+  const g = $('#gift');
+  $('#ldrBtn').classList.remove('on');
+  $('#letter').classList.add('fade');
+  $('#ldrWave').style.opacity = '0';
+  g.classList.add('rattle');                       // สั่นก่อน เหมือนมีอะไรอยู่ข้างใน
+  Snd.tap(); setTimeout(() => Snd.tap(), 170); setTimeout(() => Snd.tap(), 340);
+  setTimeout(() => {                               // ฝาเด้งเปิด แสงกับหัวใจพุ่งออกมา
+    g.classList.remove('rattle');
+    g.classList.add('open');
+    Snd.win();
+    popHearts(16);
+    burst(['#e88ba9','#fbc8d6','#ded3f7','#f3d27e'], 90);
+  }, 560);
+  setTimeout(() => { $('#loader').classList.add('out'); }, 1420);
+  setTimeout(() => {
+    $('#loader').classList.add('gone');
+    if(S.unlocked){ $('#top').classList.add('on'); show('intro'); }
+    else openLock();
+  }, 2150);
 });
 
-/* ═══════════ 8c. LOCK: รหัสเปิดกล่อง ═══════════ */
-/* รหัสจริงคือวันแรกที่คุยกัน 26/11/69 → 261169
-   ข้างกล่องเขียนเป็นเลขฐาน 16 ของตัวอักษรแต่ละตัว (ASCII) ให้เธอแกะเอง */
-const CODE = '261169';
-const CIPHER = CODE.split('').map(c => c.charCodeAt(0).toString(16)).join(' ');
-const HINTS = [
-  'นึกถึงวันแรกที่เราเริ่มคุยกันสิ เขียนเป็น วว ดด ปป นะ',
-  'ตัวเลขข้างกล่องไม่ใช่รหัสตรงๆ มันเขียนแบบที่คอมพิวเตอร์อ่าน ลองเปิดเครื่องถอดรหัสดู',
-  'ในเครื่องถอดรหัส ลองพิมพ์ 32 ดูสิ แล้วทำกับคู่ที่เหลือให้ครบ',
-  'ใบ้ให้อีกนิด สองตัวแรกคือ 26 ที่เหลือเป็นเดือนกับปีของวันนั้น'
-];
-const BADLINES = ['ยังไม่ใช่นะ ลองอีกที','เกือบแล้วมั้ง (ไม่รู้เหมือนกัน)','ใจเย็นๆ คิดถึงวันนั้นสิ','ผิดแล้วน้า แต่ไม่หักคะแนน'];
+/* ═══════════ 8c. LOCK: ตามหารหัสสองต่อ ═══════════ */
+/* เรื่องราว: การ์ดที่ผูกมากับกล่องเขียนเป็นเลขฐาน 16 ของตัวอักษร
+   ถอดออกมาได้ว่า FIRST CHAT DDMMYY  →  วันแรกที่คุยกันคือ 26/11/69 → 261169
+   แต่กล่องอ่านเลขฐาน 16 เท่านั้น  261169 ฐาน 16 คือ 3FC31  ← นี่คือรหัสจริง
+   พิมพ์ 261169 ตรงๆ ไม่ได้ เพราะช่องมีแค่ 5 ตัว */
 const OPEN_LOCK = "                        <i class=\"kn\">██████</i>\n                    <i class=\"kn\">████</i><i class=\"kq\">██</i><i class=\"km\">████</i><i class=\"kn\">████</i>\n                  <i class=\"kn\">██</i><i class=\"kq\">████</i><i class=\"kn\">██████</i><i class=\"km\">████</i><i class=\"kn\">██</i>\n                  <i class=\"kn\">██</i><i class=\"kq\">██</i><i class=\"kn\">██</i>      <i class=\"kn\">██</i><i class=\"km\">██</i><i class=\"kn\">██</i>\n                  <i class=\"kn\">████</i>          <i class=\"kn\">████</i>\n                <i class=\"kn\">██</i><i class=\"kq\">██</i><i class=\"kn\">██</i>          <i class=\"kn\">██</i><i class=\"km\">██</i><i class=\"kn\">██</i>\n                <i class=\"kn\">██</i><i class=\"kq\">██</i><i class=\"kn\">██</i>          <i class=\"kn\">██</i><i class=\"km\">██</i><i class=\"kn\">██</i>\n                <i class=\"kn\">██</i><i class=\"kq\">██</i><i class=\"kn\">██</i>          <i class=\"kn\">██</i><i class=\"km\">██</i><i class=\"kn\">██</i>\n                <i class=\"kn\">██████</i>          <i class=\"kn\">██</i><i class=\"km\">██</i><i class=\"kn\">██</i>\n                                <i class=\"kn\">██</i><i class=\"km\">██</i><i class=\"kn\">██</i>\n                                <i class=\"kn\">██████</i>\n          <i class=\"kO\">████████████████████████</i>\n        <i class=\"kO\">██</i><i class=\"kb\">████████████████████</i><i class=\"ks\">████</i><i class=\"kO\">██</i>\n      <i class=\"kO\">██</i><i class=\"kw\">██████████</i><i class=\"kb\">████████████</i><i class=\"ks\">██████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">██</i><i class=\"kw\">██████████</i><i class=\"kb\">████████████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████████████████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████</i><i class=\"kk\">██████</i><i class=\"kb\">██████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">██████████</i><i class=\"kk\">██████████</i><i class=\"kb\">████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">██████████</i><i class=\"kk\">██████████</i><i class=\"kb\">████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">██████████</i><i class=\"kk\">██████████</i><i class=\"kb\">████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████</i><i class=\"kk\">██████</i><i class=\"kb\">██████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████</i><i class=\"kk\">██████</i><i class=\"kb\">██████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████</i><i class=\"kk\">██████</i><i class=\"kb\">██████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████</i><i class=\"kk\">██████</i><i class=\"kb\">██████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████████████████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n      <i class=\"kO\">██</i><i class=\"kb\">██████████████████████</i><i class=\"ks\">██████</i><i class=\"kO\">██</i>\n        <i class=\"kO\">██</i><i class=\"kb\">████████████████████</i><i class=\"ks\">████</i><i class=\"kO\">██</i>\n          <i class=\"kO\">████████████████████████</i>\n ";
+const FIRST_DATE = 261169;
+const CODE = FIRST_DATE.toString(16).toUpperCase();     // '3FC31'
+const CLUE_TEXT = 'FIRST CHAT DDMMYY';
+const CLUE = CLUE_TEXT.split('').map(c => c.charCodeAt(0).toString(16).toUpperCase()).join(' ');
+const HEXK = '0123456789ABCDEF'.split('');
+const HINTS = [
+  'มีการ์ดใบเล็กผูกติดมากับกล่องนะ ลองแตะเปิดอ่านดูก่อน',
+  'ตัวเลขบนการ์ดคือตัวอักษรที่เขียนเป็นฐาน 16 เปิดเครื่องถอดรหัส โหมดถอดเป็นตัวอักษร แล้ววางทั้งบรรทัดลงไป',
+  'การ์ดบอกว่า FIRST CHAT DDMMYY คือวันแรกที่เราคุยกัน เขียนเป็น วว ดด ปป ติดกัน 6 หลัก',
+  'ได้เลข 6 หลักแล้ว เอาไปใส่เครื่องถอดรหัส โหมดแปลงเลขเป็นฐาน 16 ต่อ',
+  'คำตอบมี 5 ตัว ขึ้นต้นด้วยเลข 3 แล้วมีตัวอักษรปนอยู่ด้วยนะ'
+];
+const BADLINES = ['ยังไม่ใช่นะ ลองอีกที','เกือบแล้วมั้ง (ไม่รู้เหมือนกัน)','ใจเย็นๆ กล่องมันอ่านฐาน 16 นะ','ผิดแล้วน้า แต่ไม่หักคะแนน'];
 let lkBuf = '', lkHintI = 0, lkTry = 0;
 function paintDots(){
-  $('#lkDots').innerHTML = Array.from({ length: 6 },
+  $('#lkDots').innerHTML = Array.from({ length: CODE.length },
     (_, i) => `<i class="${i < lkBuf.length ? 'f' : ''}">${i < lkBuf.length ? lkBuf[i] : ''}</i>`).join('');
 }
 function openLock(){
-  $('#lkCode').textContent = CIPHER;
-  $('#decTbl').innerHTML = '0123456789'.split('')
-    .map(d => `<span>${d.charCodeAt(0).toString(16)}<b>&rarr;${d}</b></span>`).join('');
-  $('#kpad').innerHTML = [1,2,3,4,5,6,7,8,9].map(n => `<button data-k="${n}">${n}</button>`).join('')
-    + '<button class="alt" data-k="c">ล้าง</button><button data-k="0">0</button>'
-    + '<button class="alt" data-k="b">ลบ</button>';
+  $('#lkClue').textContent = CLUE;
+  $('#kpad').innerHTML = HEXK.map(k => `<button data-k="${k}">${k}</button>`).join('')
+    + '<button class="alt wide" data-k="c">ล้าง</button><button class="alt wide" data-k="b">ลบ</button>';
   paintDots();
-  paintTape();
   $('#lock').classList.add('on');
 }
+$('#tagc').addEventListener('click', () => {
+  $('#tagc').classList.toggle('flip');
+  Snd.pop();
+});
 $('#kpad').addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
   const k = b.dataset.k;
   Snd.tap();
   if(k === 'c') lkBuf = '';
   else if(k === 'b') lkBuf = lkBuf.slice(0, -1);
-  else if(lkBuf.length < 6) lkBuf += k;
+  else if(lkBuf.length < CODE.length) lkBuf += k;
   paintDots();
-  if(lkBuf.length === 6) setTimeout(tryCode, 260);
+  if(lkBuf.length === CODE.length) setTimeout(tryCode, 280);
 });
 function tryCode(){
   if(lkBuf === CODE){
@@ -2167,18 +2246,20 @@ function tryCode(){
       $('#lock').classList.add('out');
       $('#top').classList.add('on');
       setTimeout(() => { $('#lock').classList.remove('on'); show('intro'); }, 900);
-    }, 1500);
+    }, 1600);
   } else {
     lkTry++;
     Snd.lock();
     $('#lkMsg').classList.remove('g');
-    $('#lkMsg').textContent = BADLINES[(lkTry - 1) % BADLINES.length];
+    $('#lkMsg').textContent = String(FIRST_DATE) === lkBuf
+      ? 'ใกล้แล้ว! แต่กล่องอ่านเลขแบบนั้นไม่ออกนะ'
+      : BADLINES[(lkTry - 1) % BADLINES.length];
     const el = $('#lock'), art = $('#lkArt');
     el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad');
     art.classList.remove('bad'); void art.offsetWidth; art.classList.add('bad');
     setTimeout(() => { el.classList.remove('bad'); art.classList.remove('bad'); }, 520);
     lkBuf = ''; paintDots();
-    if(lkTry === 2) $('#dec').classList.add('on');   // ลองผิดสองครั้ง เปิดเครื่องถอดรหัสให้เอง
+    if(lkTry === 2) $('#dec').classList.add('on');
   }
 }
 $('#lkHint').addEventListener('click', () => {
@@ -2186,33 +2267,46 @@ $('#lkHint').addEventListener('click', () => {
   $('#lkMsg').classList.remove('g');
   $('#lkMsg').textContent = HINTS[Math.min(lkHintI, HINTS.length - 1)];
   lkHintI++;
+  if(lkHintI === 1) $('#tagc').classList.add('nudge');
   if(lkHintI >= 2) $('#dec').classList.add('on');
 });
 $('#lkTool').addEventListener('click', () => { Snd.pop(); $('#dec').classList.toggle('on'); });
 $('#decX').addEventListener('click', () => { Snd.tap(); $('#dec').classList.remove('on'); });
-let decTape = '';
-function paintTape(){
-  $('#decTape').textContent = (decTape + '______').slice(0, Math.max(6, decTape.length));
-}
-function decRun(){
-  const v = $('#decIn').value.trim().toLowerCase();
-  if(!/^[0-9a-f]{1,2}$/.test(v)){ $('#decOut').textContent = '?'; Snd.lock(); return; }
-  const n = parseInt(v, 16);
-  const ch = (n >= 32 && n < 127) ? String.fromCharCode(n) : '-';
-  $('#decOut').textContent = ch;
-  if(decTape.length < 12) decTape += ch;
-  paintTape();
-  $('#decIn').value = '';
-  $('#decIn').focus();
-  Snd.ding();
-}
-$('#decClr').addEventListener('click', () => { decTape = ''; paintTape(); $('#decOut').textContent = '?'; Snd.tap(); });
-$('#decMore').addEventListener('click', () => {
-  const t = $('#decTbl');
-  t.classList.toggle('on');
-  $('#decMore').textContent = t.classList.contains('on') ? 'ซ่อนตาราง' : 'ดูตารางอ้างอิง';
+
+/* เครื่องถอดรหัส สองโหมด */
+let decMode = 'txt';
+$('.dec-tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  decMode = b.dataset.m;
+  $$('.dec-tabs button').forEach(x => x.classList.toggle('on', x === b));
+  const txt = decMode === 'txt';
+  $('#decIn').placeholder = txt ? 'วางเลขจากการ์ดมาทั้งบรรทัด' : 'ใส่ตัวเลข เช่น 123456';
+  $('#decIn').setAttribute('maxlength', txt ? 60 : 9);
+  $('#decNote').textContent = txt ? 'เลขคู่ละตัวอักษร วางมาทั้งบรรทัดได้เลย' : 'ใส่เลขธรรมดา แล้วมันจะบอกว่าเขียนเป็นฐาน 16 ยังไง';
+  $('#decIn').value = ''; $('#decOut').textContent = '?';
   Snd.tap();
 });
+function decRun(){
+  const raw = $('#decIn').value.trim();
+  const out = $('#decOut');
+  if(decMode === 'num'){
+    if(!/^\d{1,9}$/.test(raw)){ out.textContent = '?'; Snd.lock(); return; }
+    out.textContent = parseInt(raw, 10).toString(16).toUpperCase();
+    out.classList.add('sm');
+    Snd.ding();
+    return;
+  }
+  const hex = raw.replace(/[^0-9a-fA-F]/g, '');
+  if(hex.length < 2 || hex.length % 2){ out.textContent = '?'; Snd.lock(); return; }
+  let txt = '';
+  for(let i = 0; i < hex.length; i += 2){
+    const n = parseInt(hex.slice(i, i + 2), 16);
+    txt += (n >= 32 && n < 127) ? String.fromCharCode(n) : '-';
+  }
+  out.textContent = txt;
+  out.classList.toggle('sm', txt.length > 6);
+  Snd.ding();
+}
 $('#decGo').addEventListener('click', decRun);
 $('#decIn').addEventListener('keydown', e => { if(e.key === 'Enter') decRun(); });
 
