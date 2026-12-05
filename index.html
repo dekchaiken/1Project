@@ -868,38 +868,83 @@ h3{font-size:17px}
 .ap-note{min-height:22px;margin-top:11px;font-size:12.6px;color:var(--rose-d)}
 
 /* ══════════════ 17. PRINT: เครื่องออกตั๋ว ══════════════ */
-.mach{position:relative;width:min(92vw,330px);margin:0 auto;border-radius:22px;overflow:hidden;
-  background:linear-gradient(168deg,#fff7fa,#f7e4ec);border:1px solid #eec6d7;
-  box-shadow:0 20px 38px -18px rgba(160,70,110,.5),inset 0 1px 0 #fff;
-  animation:machIn .8s var(--eb) both}
-@keyframes machIn{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
-.mach.shake{animation:machShake .32s linear 5}
-@keyframes machShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-2.5px,1px)}75%{transform:translate(2.5px,-1px)}}
-.mach-top{display:flex;align-items:center;gap:9px;padding:10px 13px;background:linear-gradient(90deg,#ffeaf2,#f3e6fb);
-  border-bottom:1px solid #f0d3e0}
-.lamps{display:flex;gap:6px}
-.lp{width:10px;height:10px;border-radius:50%;background:#e8d2dd;box-shadow:inset 0 1px 2px rgba(0,0,0,.14)}
-.lp.on{box-shadow:0 0 9px currentColor;background:currentColor}
+.mach{position:relative;width:min(90vw,312px);margin:26px auto 0;border-radius:30px;
+  background:linear-gradient(170deg,#fff6fa 0%,#ffe6f0 44%,#f6dcec 100%);
+  border:2.5px solid #f0bcd3;
+  box-shadow:0 22px 40px -18px rgba(160,70,110,.5),inset 0 3px 0 #fff,inset 0 -7px 14px rgba(210,140,175,.22);
+  animation:machIn .85s var(--eb) both,machBob 4.6s ease-in-out .9s infinite}
+@keyframes machIn{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes machBob{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-6px) rotate(.5deg)}}
+.mach.shake{animation:machShake .3s linear 5!important}
+@keyframes machShake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-4px,1px) rotate(-1.6deg)}75%{transform:translate(4px,-1px) rotate(1.6deg)}}
+.mach-ears{position:absolute;left:0;right:0;top:-13px;height:16px;pointer-events:none}
+.ear{position:absolute;width:26px;height:26px;border-radius:50%;background:#f7c4da;border:2.5px solid #f0bcd3;
+  box-shadow:inset 0 2px 0 #fff}
+.ear.l{left:22px;top:-7px;animation:earW 3s ease-in-out infinite}
+.ear.r{right:22px;top:-7px;animation:earW 3s ease-in-out .5s infinite}
+@keyframes earW{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.mach-bow{position:absolute;left:50%;top:-34px;width:78px;height:62px;margin-left:-39px;color:#b89ae4;
+  pointer-events:none;z-index:3;filter:drop-shadow(0 3px 4px rgba(120,80,140,.3))}
+.mach-bow svg{width:100%;height:100%;display:block;animation:gbowt 2.8s ease-in-out infinite}
+.mach-top{position:relative;padding:16px 14px 12px;border-radius:27px 27px 0 0;overflow:hidden}
+.mach-face{position:relative;height:46px;margin-bottom:9px}
+.mf-eyes{display:flex;justify-content:center;gap:34px}
+.eye{position:relative;width:17px;height:18px;border-radius:50%;background:#5d3b50;
+  box-shadow:inset 0 0 0 0 #fff;animation:blink 4.2s ease-in-out infinite}
+.eye::after{content:"";position:absolute;left:3px;top:2.5px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.95}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.mf-cheeks{position:absolute;left:0;right:0;top:19px;display:flex;justify-content:center;gap:62px}
+.mf-cheeks i{width:14px;height:8px;border-radius:50%;background:#f9a7c4;opacity:.62;filter:blur(1px)}
+.mf-mouth{position:absolute;left:50%;top:28px;width:23px;height:12px;margin-left:-11.5px;
+  border:0 solid #5d3b50;border-bottom-width:3px;border-radius:0 0 22px 22px;transition:all .3s var(--eb)}
+/* หน้าตกใจตอนเครื่องบอกว่าไม่พบสิทธิ์ */
+.mach.err .eye{height:4px;border-radius:3px;animation:none}
+.mach.err .eye::after{display:none}
+.mach.err .mf-mouth{width:13px;height:13px;margin-left:-6.5px;top:25px;border-width:3px;border-radius:50%;
+  border-bottom-width:3px}
+.mach.err .mf-cheeks i{opacity:.2}
+/* หน้าดีใจตอนพิมพ์ตั๋ว */
+.mach.happy .eye{height:9px;background:none;border-top:3.5px solid #5d3b50;border-radius:50% 50% 0 0;animation:none}
+.mach.happy .eye::after{display:none}
+.mach.happy .mf-mouth{width:24px;height:14px;margin-left:-12px;background:#5d3b50;border-radius:0 0 26px 26px;border:none}
+.mach.happy .mf-cheeks i{opacity:.9;width:17px}
+.lamps{display:flex;gap:7px;justify-content:center}
+.lp{width:11px;height:11px;border-radius:50%;background:#ecd6e1;box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
+.lp.on{box-shadow:0 0 11px currentColor;background:currentColor;animation:lpPulse 1.1s ease-in-out infinite}
+@keyframes lpPulse{50%{opacity:.6}}
 .lp.a.on{color:#f3b9cb}.lp.b.on{color:#f3d27e}.lp.c.on{color:#8fd4ae}
-.lp.err{background:#e8718f!important;box-shadow:0 0 11px #e8718f;animation:lpBlink .3s steps(2) infinite}
-@keyframes lpBlink{50%{opacity:.25}}
-.mach-brand{margin-left:auto;font-family:var(--mono);font-size:9.6px;letter-spacing:2.4px;color:var(--gold-d)}
-.term{height:clamp(124px,21vh,158px);overflow-y:auto;padding:11px 13px;background:#2b1f29;font-family:var(--mono);font-size:11.4px;
-  line-height:1.75;color:#ffd9e8;text-align:left;white-space:pre-wrap;word-break:break-word}
+.lp.err{background:#e8718f!important;box-shadow:0 0 12px #e8718f;animation:lpBlink .28s steps(2) infinite}
+@keyframes lpBlink{50%{opacity:.2}}
+.mach-brand{margin-top:8px;text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:2.6px;color:var(--gold-d)}
+.term{height:clamp(112px,19vh,142px);overflow-y:auto;margin:0 11px;padding:10px 11px;border-radius:14px;
+  background:#2e2130;border:2px solid #e4b6cd;box-shadow:inset 0 2px 9px rgba(0,0,0,.5);
+  font-family:var(--mono);font-size:11px;line-height:1.72;color:#ffd9e8;text-align:left;
+  white-space:pre-wrap;word-break:break-word}
 .term .ok{color:#9fe3bf}.term .er{color:#ff9db4}.term .hl{color:#ffe08a}
 .term .cur::after{content:"_";animation:cbl .78s steps(2) infinite}
-.mach-slot{position:relative;height:96px;background:linear-gradient(180deg,#f3dfe8,#fbeef4);overflow:hidden}
-.slot-lip{position:absolute;left:50%;top:9px;width:min(78%,230px);height:9px;margin-left:min(-39%,-115px);
-  border-radius:99px;background:linear-gradient(180deg,#5d4150,#8d6b7d);box-shadow:inset 0 2px 3px rgba(0,0,0,.45);z-index:3}
-.outpaper{position:absolute;left:50%;top:10px;width:min(74%,214px);margin-left:min(-37%,-107px);
-  padding:9px 11px 11px;border-radius:0 0 8px 8px;background:#fffdfe;border:1px solid #f0d8e3;border-top:none;
-  box-shadow:0 7px 14px -7px rgba(90,60,90,.42);text-align:left;
-  transform:translateY(-104%);transition:transform 1.5s cubic-bezier(.22,.9,.3,1)}
-.outpaper.out{transform:translateY(2px)}
+.mach-slot{position:relative;height:98px;margin:11px 11px 0;border-radius:14px 14px 0 0;overflow:hidden;
+  background:linear-gradient(180deg,#f0d6e3,#fbeef4)}
+.rollers{position:absolute;left:50%;top:4px;width:min(80%,232px);margin-left:min(-40%,-116px);
+  display:flex;justify-content:space-between;z-index:1}
+.rollers i{width:7px;height:7px;border-radius:50%;background:#d9b3c7;box-shadow:inset 0 -1px 1px rgba(0,0,0,.2)}
+.mach.rolling .rollers i{animation:rollSpin .5s linear infinite}
+@keyframes rollSpin{to{transform:rotate(360deg) translateY(1.5px)}}
+.slot-lip{position:absolute;left:50%;top:9px;width:min(80%,232px);height:10px;margin-left:min(-40%,-116px);
+  border-radius:99px;background:linear-gradient(180deg,#5d4150,#8d6b7d);box-shadow:inset 0 2px 4px rgba(0,0,0,.5);z-index:3}
+.puffs{position:absolute;left:0;right:0;top:0;height:40px;pointer-events:none;z-index:4}
+.puffs i{position:absolute;top:10px;font-size:13px;opacity:0;color:#cf6189}
+.mach.rolling .puffs i{animation:puffUp 1.1s ease-out infinite}
+@keyframes puffUp{0%{opacity:0;transform:translateY(0) scale(.5)}
+  30%{opacity:.9}100%{opacity:0;transform:translateY(-32px) scale(1.2) rotate(22deg)}}
+.outpaper{position:absolute;left:50%;top:11px;width:min(76%,218px);margin-left:min(-38%,-109px);
+  padding:9px 11px 11px;border-radius:0 0 9px 9px;background:#fffdfe;border:1px solid #f0d8e3;border-top:none;
+  box-shadow:0 8px 15px -7px rgba(90,60,90,.45);text-align:left;z-index:2;
+  transform:translateY(-104%);transition:transform 1.6s cubic-bezier(.22,.9,.3,1)}
+.outpaper.out{transform:translateY(3px)}
 .op-l{font-family:var(--mono);font-size:10.2px;line-height:1.7;color:#8a6a7a;letter-spacing:.4px}
 .op-l b{color:var(--rose-d);letter-spacing:1.6px}
 .op-bar{height:14px;margin-top:5px;background:repeating-linear-gradient(90deg,#5d4150 0 2px,transparent 2px 4px,#5d4150 4px 5px,transparent 5px 8px)}
-.mach-foot{padding:12px 13px 14px}
+.mach-foot{padding:13px 14px 16px}
 .ans-list{display:flex;flex-direction:column;gap:9px;text-align:left;max-height:46vh;overflow-y:auto}
 .ans-i{padding:9px 11px;border-radius:11px;background:#fff6f9;border:1px solid #f6dfe9}
 .ans-i small{display:block;font-size:10.6px;color:var(--muted);margin-bottom:2px}
@@ -1073,6 +1118,92 @@ h3{font-size:17px}
 .dm-btn.on{opacity:1;pointer-events:auto}
 .dm-btn:active{background:#ff8fc0;color:#15131b}
 
+/* ══════════════ 19b. PHOTO BOOTH ══════════════ */
+#booth{overflow:hidden;--camw:min(55vw,188px);--camh:calc(min(55vw,188px) * 4 / 3)}
+.curtain{position:absolute;top:0;bottom:0;width:52%;z-index:40;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#c9557f 0 10px,#e07ba1 10px 20px,#b84a72 20px 30px);
+  box-shadow:inset 0 0 44px rgba(90,20,50,.5)}
+.curtain::after{content:"";position:absolute;top:0;bottom:0;width:16px}
+.curtain.l{left:0;border-radius:0 12px 12px 0}
+.curtain.r{right:0;border-radius:12px 0 0 12px}
+.curtain.l::after{right:-8px;background:linear-gradient(90deg,rgba(90,20,50,.5),transparent)}
+.curtain.r::after{left:-8px;background:linear-gradient(270deg,rgba(90,20,50,.5),transparent)}
+#booth.open .curtain.l{animation:curL 1.5s cubic-bezier(.5,0,.2,1) forwards}
+#booth.open .curtain.r{animation:curR 1.5s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes curL{0%{transform:translateX(0)}100%{transform:translateX(-101%)}}
+@keyframes curR{0%{transform:translateX(0)}100%{transform:translateX(101%)}}
+.bulbstrip{position:absolute;left:0;right:0;top:0;height:16px;z-index:38;display:flex;justify-content:space-around;
+  align-items:center;pointer-events:none}
+.bulbstrip i{width:9px;height:9px;border-radius:50%;background:#ffe9b0;
+  box-shadow:0 0 10px #ffd98a,0 0 18px rgba(255,217,138,.6);animation:bulbTw 1.5s ease-in-out infinite}
+@keyframes bulbTw{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+.bth-head{position:relative;z-index:5;margin-bottom:7px}
+.bth-head h2{margin:3px 0 0;font-size:19.5px}
+.bth-stage{position:relative;z-index:5;display:flex;justify-content:center;align-items:flex-start;gap:9px;
+  min-height:var(--camh)}
+.cam-frame{position:relative;width:var(--camw);height:var(--camh);border-radius:18px;overflow:hidden;
+  background:#2e2130;border:3px solid #f0bcd3;box-shadow:0 16px 28px -14px rgba(160,70,110,.55),inset 0 0 0 3px #fff;
+  flex:0 0 auto}
+#cam,#camStill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+#cam.on,#camStill.on{display:block}
+.cam-off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;padding:16px;text-align:center;color:#ffd9e8}
+.cam-off svg{width:30px;height:30px;opacity:.8}
+.cam-off b{font-size:13px;font-weight:500}
+.cam-off span{font-size:11px;opacity:.72;line-height:1.5}
+.cam-frame.live .cam-off{display:none}
+.cam-grid{position:absolute;inset:0;pointer-events:none;opacity:.2;
+  background:linear-gradient(90deg,transparent 33%,#fff 33%,#fff 33.3%,transparent 33.3%,transparent 66%,#fff 66%,#fff 66.3%,transparent 66.3%),
+             linear-gradient(0deg,transparent 33%,#fff 33%,#fff 33.3%,transparent 33.3%,transparent 66%,#fff 66%,#fff 66.3%,transparent 66.3%)}
+.cam-count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:72px;font-weight:700;color:#fff;text-shadow:0 5px 18px rgba(0,0,0,.5);z-index:4}
+.cam-count.on{display:flex}
+.cam-count b{animation:cdPulse .9s var(--eb)}
+@keyframes cdPulse{0%{transform:scale(.3);opacity:0}40%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:.9}}
+.cam-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+.cam-flash.go{animation:flashGo .42s ease-out}
+@keyframes flashGo{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+.shot-dots{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:5px;z-index:4}
+.shot-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}
+.shot-dots i.done{background:#ffd98a;box-shadow:0 0 7px #ffd98a}
+.strip-out{flex:0 0 auto;max-width:0;overflow:hidden;transition:max-width .7s var(--eb)}
+.strip-out.on{max-width:40vw}
+#stripCv{max-height:var(--camh);width:auto;max-width:40vw;display:block;border-radius:7px;
+  box-shadow:0 12px 22px -10px rgba(90,60,90,.5);animation:stripIn .9s var(--eb) both}
+@keyframes stripIn{from{opacity:0;transform:translateY(-30px) rotate(-5deg)}to{opacity:1;transform:none}}
+
+.bth-panel{position:relative;z-index:5;width:min(94vw,352px);margin:10px auto 0;border-radius:17px;
+  background:#fffafc;border:var(--hair);box-shadow:var(--sh1);overflow:hidden}
+.bp-tabs{display:flex;border-bottom:1px solid #f3d6e2;background:#fff4f8}
+.bp-tabs button{flex:1;border:none;background:none;padding:9px 4px;font-size:12.2px;color:var(--muted);
+  cursor:pointer;border-bottom:2px solid transparent}
+.bp-tabs button.on{color:var(--rose-d);font-weight:500;border-bottom-color:var(--rose)}
+.bp-body{padding:9px 10px 10px}
+.bp-pane{display:none}.bp-pane.on{display:block;animation:lkFade .3s ease both}
+.chiprow{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+.chiprow::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid #f1cfda;background:#fff;border-radius:13px;padding:6px 7px 5px;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .22s var(--eb)}
+.chip.on{border-color:var(--rose);background:#fff2f7;transform:translateY(-2px);box-shadow:0 6px 12px -6px rgba(207,97,137,.5)}
+.chip span{font-size:10.4px;color:var(--ink2);white-space:nowrap}
+.chip .sw{width:40px;height:30px;border-radius:8px;background-size:cover;background-position:center;
+  background-image:linear-gradient(135deg,#f6c7d8,#cbb4ea 60%,#ffe2a8)}
+.chip .lay{width:34px;height:30px;border-radius:5px;background:#fff;border:1px solid #eccede;
+  display:flex;flex-direction:column;gap:1.5px;padding:2px}
+.chip .lay i{flex:1;background:#f3c9da;border-radius:1.5px}
+.chip .lay.two i{flex:1}
+.chip .dcoi{width:34px;height:30px;display:grid;place-items:center;color:var(--rose-d)}
+.chip .dcoi svg{width:19px;height:19px}
+.bp-cap{width:100%;margin-top:8px;padding:8px 11px;border-radius:11px;border:1px solid #f0cdda;background:#fff;
+  font-family:var(--hand);font-size:16px;color:var(--ink);text-align:center}
+.bp-cap:focus{outline:none;border-color:var(--rose)}
+.bth-foot,.bth-done{position:relative;z-index:5;display:flex;gap:8px;justify-content:center;align-items:center;
+  flex-wrap:wrap;margin-top:10px}
+.bth-done{display:none}
+#booth.shot .bth-foot{display:none}
+#booth.shot .bth-done{display:flex}
+.bth-foot label{cursor:pointer}
+
 /* ══════════════ 20. BINGO ══════════════ */
 #bingo{justify-content:flex-start;padding-top:calc(54px + env(safe-area-inset-top))}
 .bg-prog{width:100%;max-width:344px;margin:2px 0 11px}
@@ -1170,6 +1301,7 @@ h3{font-size:17px}
 
 <!-- ══════════════ SVG SPRITE ══════════════ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 8.5h3.2l1.4-2.2h8.8l1.4 2.2H21v10H3z"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M14.5 6.5l3 3"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.6-4.7-9.7-9.3C.9 8.4 2.9 4.5 6.7 4.5c2.2 0 3.6 1.2 4.4 2.5.8-1.3 2.2-2.5 4.4-2.5 3.8 0 5.8 3.9 4.4 7.2C19.6 16.3 12 21 12 21z"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5z"/></symbol>
@@ -1501,13 +1633,22 @@ h3{font-size:17px}
   <div class="kicker rose">ticket machine</div>
   <h2 style="margin:6px 0 12px">เครื่องออกตั๋ว</h2>
   <div class="mach" id="mach">
+    <div class="mach-ears"><i class="ear l"></i><i class="ear r"></i></div>
+    <div class="mach-bow"><svg viewBox="0 0 64 64"><use href="#d-bow"/></svg></div>
     <div class="mach-top">
+      <div class="mach-face" id="machFace">
+        <div class="mf-eyes"><i class="eye"></i><i class="eye"></i></div>
+        <div class="mf-cheeks"><i></i><i></i></div>
+        <div class="mf-mouth"></div>
+      </div>
       <div class="lamps"><i class="lp a" id="lp1"></i><i class="lp b" id="lp2"></i><i class="lp c" id="lp3"></i></div>
       <div class="mach-brand">PASS-O-MATIC</div>
     </div>
     <div class="term" id="term"></div>
     <div class="mach-slot">
+      <div class="rollers"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="slot-lip"></div>
+      <div class="puffs" id="puffs"></div>
       <div class="outpaper" id="outPaper">
         <div class="op-l"><b>SECRET TICKET</b></div>
         <div class="op-l" id="opWho">ผู้ถือ —</div>
@@ -1571,11 +1712,69 @@ h3{font-size:17px}
   <div class="nag-msg" id="nagMsg"></div>
   <div class="nag-bar" id="nagBar"><i id="nagFill"></i></div>
   <div class="brow" style="margin-top:9px">
+    <button class="btn line sm" id="toBooth">ตู้ถ่ายรูปของเรา<svg class="ic"><use href="#i-cam"/></svg></button>
     <button class="btn line sm" id="toAns" style="display:none">ใบคำขอของเธอ<svg class="ic"><use href="#i-pen"/></svg></button>
     <button class="btn line sm" id="toReasons">เหตุผลที่เราชอบเธอ<svg class="ic"><use href="#i-heart"/></svg></button>
     <button class="btn line sm" id="toBingo" style="display:none">ดูบิงโกของเรา<svg class="ic"><use href="#i-grid"/></svg></button>
     <button class="btn line sm" id="toFin" style="display:none">หน้าสรุปความทรงจำ</button>
   </div>
+</section>
+
+<!-- ══════════════ 8. PHOTO BOOTH ══════════════ -->
+<section class="screen" id="booth">
+  <div class="curtain l" id="curL"></div>
+  <div class="curtain r" id="curR"></div>
+  <div class="bulbstrip" id="bulbStrip"></div>
+
+  <div class="bth-head">
+    <div class="kicker rose">photo booth</div>
+    <h2 id="bthTitle">ตู้ถ่ายรูปของเรา</h2>
+  </div>
+
+  <div class="bth-stage" id="bthStage">
+    <div class="cam-frame" id="camFrame">
+      <video id="cam" playsinline muted autoplay></video>
+      <canvas id="camStill"></canvas>
+      <div class="cam-off" id="camOff">
+        <svg viewBox="0 0 24 24"><use href="#i-cam"/></svg>
+        <b>ยังไม่ได้เปิดกล้อง</b>
+        <span>กดปุ่มข้างล่างเพื่อเปิด หรือเลือกรูปจากเครื่องก็ได้</span>
+      </div>
+      <div class="cam-grid"></div>
+      <div class="cam-count" id="camCount"></div>
+      <div class="cam-flash" id="camFlash"></div>
+      <div class="shot-dots" id="shotDots"></div>
+    </div>
+    <div class="strip-out" id="stripOut"><canvas id="stripCv"></canvas></div>
+  </div>
+
+  <div class="bth-panel">
+    <div class="bp-tabs" id="bpTabs">
+      <button class="on" data-t="f">ฟิลเตอร์</button>
+      <button data-t="l">แบบตู้</button>
+      <button data-t="s">ตกแต่ง</button>
+    </div>
+    <div class="bp-body">
+      <div class="bp-pane on" data-p="f"><div class="chiprow" id="rowF"></div></div>
+      <div class="bp-pane" data-p="l"><div class="chiprow" id="rowL"></div></div>
+      <div class="bp-pane" data-p="s">
+        <div class="chiprow" id="rowS"></div>
+        <input class="bp-cap" id="bthCap" maxlength="22" placeholder="ข้อความใต้รูป เช่น ครั้งแรกของเรา">
+      </div>
+    </div>
+  </div>
+
+  <div class="bth-foot">
+    <button class="btn line sm" id="bthCam">เปิดกล้อง</button>
+    <button class="btn rose" id="bthShoot" disabled>ถ่ายเลย</button>
+    <label class="btn line sm" for="bthFile">เลือกรูป</label>
+    <input type="file" id="bthFile" accept="image/*" multiple hidden>
+  </div>
+  <div class="bth-done" id="bthDone">
+    <button class="btn line sm" id="bthAgain">ถ่ายใหม่</button>
+    <button class="btn gold" id="bthSave">บันทึกรูป</button>
+  </div>
+  <button class="btn line sm" id="bthBack" style="margin-top:8px">กลับไปที่ตั๋ว</button>
 </section>
 
 <!-- ══════════════ 7. BINGO ══════════════ -->
@@ -2061,7 +2260,7 @@ addEventListener('pointerdown', e => {
 
 /* ═══════════ 6. SCREENS ═══════════ */
 const FX = { intro:'push', catch:'flip', ask:'turn', contract:'rise', apply:'rise',
-             print:'push', reveal:'rise', bingo:'turn', reasons:'rise', finale:'rise' };
+             print:'push', reveal:'rise', booth:'rise', bingo:'turn', reasons:'rise', finale:'rise' };
 function show(id){
   const cur = document.querySelector('.screen.on');
   const next = document.getElementById(id);
@@ -2072,6 +2271,7 @@ function show(id){
     clearTimeout(cur._lv);
     cur._lv = setTimeout(() => cur.classList.remove('leave'), 820);
   }
+  if(cur && cur.id === 'booth' && typeof closeCam === 'function') closeCam();
   next.dataset.fx = FX[id] || 'push';
   next.scrollTop = 0;
   next.classList.add('on');
@@ -2818,6 +3018,9 @@ function resetMachine(){
   $('#mkGo').disabled = false;
   $('#mkTake').style.display = 'none';
   ['lp1','lp2','lp3'].forEach(id => $('#' + id).classList.remove('on','err'));
+  $('#mach').classList.remove('err','happy','rolling');
+  $('#puffs').innerHTML = [12, 34, 56, 78].map((x, i) =>
+    `<i style="left:${x}%;animation-delay:${(i * .26).toFixed(2)}s">♥</i>`).join('');
 }
 async function runMachine(){
   if(mkBusy) return;
@@ -2835,21 +3038,25 @@ async function runMachine(){
     await typeLine(row, '> ' + L.t, 17);
     if(L.err){
       lamps.forEach(l => { l.classList.remove('on'); l.classList.add('err'); });
-      $('#mach').classList.add('shake');
+      $('#mach').classList.add('shake','err');
       Snd.sad();
       setTimeout(() => $('#mach').classList.remove('shake'), 1700);
     }
     if(L.c === 'hl'){
       lamps.forEach(l => l.classList.remove('err'));
       lamps[1].classList.add('on');
+      $('#mach').classList.remove('err');
+      $('#mach').classList.add('happy');
       Snd.pop();
     }
     if(L.print){
       lamps.forEach(l => l.classList.add('on'));
+      $('#mach').classList.add('rolling');
       $('#opWho').textContent = 'ผู้ถือ ' + (S.name || HER);
       $('#opNo').textContent = 'NO.' + ticketNo();
       $('#outPaper').classList.add('out');
       for(let i = 0; i < 7; i++){ Snd.tick(); await sleep(170); }
+      $('#mach').classList.remove('rolling');
       Snd.win();
       burst(['#e88ba9','#fbc8d6','#ded3f7','#f3d27e'], 60);
     }
@@ -3140,6 +3347,280 @@ $('#devClose').addEventListener('click', () => {
   tb.style.display = 'inline-flex';
   tb.classList.remove('btnPop'); void tb.offsetWidth; tb.classList.add('btnPop');
   toast('ปลดล็อกบิงโกของเราแล้ว', 2600);
+});
+
+/* ═══════════ 19c. PHOTO BOOTH ═══════════ */
+/* เพิ่มฟิลเตอร์ได้ที่นี่ css คือค่าที่ใส่ใน filter ของ CSS ใช้ทั้งตอนพรีวิวและตอนวาดลงรูปจริง */
+const FILTERS = [
+  { id:'none',  n:'ใส',       css:'none',                                                      sw:'linear-gradient(135deg,#ffd7e6,#cdbdf0)' },
+  { id:'sweet', n:'ชมพูหวาน', css:'saturate(1.18) contrast(.96) brightness(1.08) sepia(.14) hue-rotate(-12deg)', sw:'linear-gradient(135deg,#ffc2d8,#ffe0ec)' },
+  { id:'film',  n:'ฟิล์ม',    css:'sepia(.32) saturate(1.22) contrast(1.1) brightness(1.02)',  sw:'linear-gradient(135deg,#e8c49a,#c98f6b)' },
+  { id:'dream', n:'ฝันๆ',     css:'saturate(.88) brightness(1.14) contrast(.9) blur(.4px)',    sw:'linear-gradient(135deg,#e6dcff,#ffe9f4)' },
+  { id:'mono',  n:'ขาวดำ',    css:'grayscale(1) contrast(1.14) brightness(1.04)',              sw:'linear-gradient(135deg,#ddd,#666)' },
+  { id:'cool',  n:'เย็นๆ',    css:'saturate(1.1) hue-rotate(12deg) brightness(1.04) contrast(1.04)', sw:'linear-gradient(135deg,#bfe4ff,#dcc8ff)' }
+];
+const LAYOUTS = [
+  { id:'strip4', n:'สตริป 4 ช่อง', shots:4, cols:1 },
+  { id:'strip3', n:'สตริป 3 ช่อง', shots:3, cols:1 },
+  { id:'grid4',  n:'ตาราง 4 ช่อง', shots:4, cols:2 },
+  { id:'pola',   n:'โพลารอยด์',    shots:1, cols:1 }
+];
+const DECOS = [
+  { id:'none',  n:'เปล่า',   ic:'d-sparkle' },
+  { id:'heart', n:'หัวใจ',   ic:'i-heart'   },
+  { id:'star',  n:'ดาว',     ic:'i-star-f'  },
+  { id:'flower',n:'ดอกไม้',  ic:'flw-p'     },
+  { id:'bow',   n:'โบว์',    ic:'d-bow'     }
+];
+const BTH = { f:'sweet', l:'strip4', s:'heart', shots:[], stream:null, busy:false };
+const camEl = $('#cam'), stripCv = $('#stripCv');
+
+function filterCss(){ return (FILTERS.find(f => f.id === BTH.f) || FILTERS[0]).css; }
+function layout(){ return LAYOUTS.find(l => l.id === BTH.l) || LAYOUTS[0]; }
+function paintChips(){
+  $('#rowF').innerHTML = FILTERS.map(f =>
+    `<button class="chip${f.id===BTH.f?' on':''}" data-k="f" data-v="${f.id}">
+      <i class="sw" style="background-image:${f.sw}"></i><span>${f.n}</span></button>`).join('');
+  $('#rowL').innerHTML = LAYOUTS.map(l =>
+    `<button class="chip${l.id===BTH.l?' on':''}" data-k="l" data-v="${l.id}">
+      <i class="lay" style="${l.cols===2?'flex-direction:row;flex-wrap:wrap':''}">
+      ${Array.from({length:l.shots},()=>`<i style="${l.cols===2?'flex:0 0 46%':''}"></i>`).join('')}</i>
+      <span>${l.n}</span></button>`).join('');
+  $('#rowS').innerHTML = DECOS.map(d =>
+    `<button class="chip${d.id===BTH.s?' on':''}" data-k="s" data-v="${d.id}">
+      <i class="dcoi"><svg viewBox="${d.ic==='d-bow'?'0 0 64 64':'0 0 24 24'}"><use href="#${d.ic}"/></svg></i>
+      <span>${d.n}</span></button>`).join('');
+  paintShotDots();
+}
+function paintShotDots(){
+  $('#shotDots').innerHTML = Array.from({ length: layout().shots },
+    (_, i) => `<i class="${i < BTH.shots.length ? 'done' : ''}"></i>`).join('');
+}
+$('#bpTabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  $$('#bpTabs button').forEach(x => x.classList.toggle('on', x === b));
+  $$('.bp-pane').forEach(p => p.classList.toggle('on', p.dataset.p === b.dataset.t));
+  Snd.tap();
+});
+['#rowF','#rowL','#rowS'].forEach(sel => $(sel).addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if(!c) return;
+  BTH[c.dataset.k] = c.dataset.v;
+  if(c.dataset.k === 'l'){ BTH.shots = []; $('#booth').classList.remove('shot'); $('#stripOut').classList.remove('on'); }
+  paintChips();
+  camEl.style.filter = filterCss();
+  Snd.tap();
+}));
+
+async function openCam(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    toast('เบราว์เซอร์นี้เปิดกล้องไม่ได้ ใช้ปุ่มเลือกรูปแทนนะ', 3400); return;
+  }
+  try {
+    BTH.stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false });
+    camEl.srcObject = BTH.stream;
+    camEl.classList.add('on');
+    $('#camFrame').classList.add('live');
+    camEl.style.filter = filterCss();
+    $('#bthShoot').disabled = false;
+    $('#bthCam').textContent = 'ปิดกล้อง';
+    Snd.ding();
+  } catch(e){
+    toast('เปิดกล้องไม่ได้ อาจไม่ได้อนุญาต ใช้ปุ่มเลือกรูปแทนได้นะ', 3600);
+    Snd.lock();
+  }
+}
+function closeCam(){
+  if(BTH.stream){ BTH.stream.getTracks().forEach(t => t.stop()); BTH.stream = null; }
+  camEl.classList.remove('on');
+  $('#camFrame').classList.remove('live');
+  $('#bthShoot').disabled = true;
+  $('#bthCam').textContent = 'เปิดกล้อง';
+}
+$('#bthCam').addEventListener('click', () => { Snd.tap(); BTH.stream ? closeCam() : openCam(); });
+
+/* ตัดรูปให้เป็นสัดส่วน 3:4 แล้ววาดลง canvas เล็กไว้ก่อน */
+function grabFrame(src, w, h){
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  const sw = src.videoWidth || src.naturalWidth, sh = src.videoHeight || src.naturalHeight;
+  const r = Math.max(w / sw, h / sh);
+  const dw = sw * r, dh = sh * r;
+  g.filter = filterCss();
+  if(src === camEl){ g.translate(w, 0); g.scale(-1, 1); }   // กล้องหน้าต้องกลับด้าน
+  g.drawImage(src, (w - dw) / 2, (h - dh) / 2, dw, dh);
+  return c;
+}
+async function shootOne(){
+  const cd = $('#camCount');
+  for(const n of [3, 2, 1]){
+    cd.classList.add('on');
+    cd.innerHTML = '<b>' + n + '</b>';
+    Snd.tick();
+    await sleep(800);
+  }
+  cd.classList.remove('on'); cd.innerHTML = '';
+  $('#camFlash').classList.remove('go'); void $('#camFlash').offsetWidth;
+  $('#camFlash').classList.add('go');
+  Snd.pop();
+  BTH.shots.push(grabFrame(camEl, 540, 720));
+  paintShotDots();
+}
+$('#bthShoot').addEventListener('click', async () => {
+  if(BTH.busy || !BTH.stream) return;
+  BTH.busy = true;
+  $('#bthShoot').disabled = true;
+  BTH.shots = [];
+  paintShotDots();
+  const n = layout().shots;
+  for(let i = 0; i < n; i++){
+    await shootOne();
+    if(i < n - 1) await sleep(900);
+  }
+  BTH.busy = false;
+  drawStrip();
+});
+$('#bthFile').addEventListener('change', e => {
+  const files = [...e.target.files].slice(0, layout().shots);
+  if(!files.length) return;
+  BTH.shots = [];
+  let left = files.length;
+  files.forEach((f, i) => {
+    const img = new Image();
+    img.onload = () => {
+      BTH.shots[i] = grabFrame(img, 540, 720);
+      if(--left === 0){ paintShotDots(); drawStrip(); }
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(f);
+  });
+  e.target.value = '';
+});
+
+/* ประกอบเป็นสตริปจริง วาดกรอบ ลายจุด สติกเกอร์ และข้อความใต้รูป */
+function drawStrip(){
+  const L = layout(), n = L.shots, cols = L.cols, rows = Math.ceil(n / cols);
+  const PW = 300, PAD = 18, GAP = 12, FOOT = 86;
+  const cw = (PW - PAD * 2 - GAP * (cols - 1)) / cols;
+  const ch = cw * 4 / 3;
+  const PH = PAD + rows * ch + GAP * (rows - 1) + FOOT;
+  const c = stripCv;
+  c.width = PW * 2; c.height = PH * 2;
+  const g = c.getContext('2d');
+  g.scale(2, 2);
+  const bg = g.createLinearGradient(0, 0, PW, PH);
+  bg.addColorStop(0, '#fffdfe'); bg.addColorStop(1, '#ffeef5');
+  g.fillStyle = bg; g.fillRect(0, 0, PW, PH);
+  g.strokeStyle = '#f0bcd3'; g.lineWidth = 3; g.strokeRect(1.5, 1.5, PW - 3, PH - 3);
+  for(let i = 0; i < n; i++){
+    const x = PAD + (i % cols) * (cw + GAP), y = PAD + Math.floor(i / cols) * (ch + GAP);
+    g.save();
+    g.beginPath();
+    const r = 9;
+    g.moveTo(x + r, y); g.arcTo(x + cw, y, x + cw, y + ch, r); g.arcTo(x + cw, y + ch, x, y + ch, r);
+    g.arcTo(x, y + ch, x, y, r); g.arcTo(x, y, x + cw, y, r); g.closePath();
+    g.clip();
+    if(BTH.shots[i]) g.drawImage(BTH.shots[i], x, y, cw, ch);
+    else { g.fillStyle = '#f6e3ec'; g.fillRect(x, y, cw, ch); }
+    g.restore();
+    g.strokeStyle = '#ffffff'; g.lineWidth = 2.5; g.strokeRect(x, y, cw, ch);
+  }
+  drawDeco(g, PW, PH, PAD);
+  const cap = ($('#bthCap').value || '').trim();
+  g.textAlign = 'center';
+  g.fillStyle = '#cf6189';
+  g.font = '600 15px "JaoSeptember","Itim",sans-serif';
+  g.fillText(cap || (HER + ' ♥ ' + (S.name ? '' : 'เรา')), PW / 2, PH - FOOT + 34);
+  g.fillStyle = '#b89fac';
+  g.font = '9px "JetBrains Mono",monospace';
+  g.fillText(thaiDate(new Date()).toUpperCase() + '   NO.' + ticketNo(), PW / 2, PH - FOOT + 54);
+  g.fillStyle = '#e4bfd0';
+  for(let x = 14; x < PW - 10; x += 9) g.fillRect(x, PH - 22, 4, 7);
+  $('#stripOut').classList.add('on');
+  $('#booth').classList.add('shot');
+  Snd.win();
+  burst(['#e88ba9','#fbc8d6','#ded3f7','#f3d27e'], 56);
+}
+function drawDeco(g, PW, PH, PAD){
+  if(BTH.s === 'none') return;
+  const shapes = {
+    heart: (x, y, r, col) => { g.fillStyle = col; g.beginPath();
+      g.moveTo(x, y + r * .8);
+      g.bezierCurveTo(x - r * 1.3, y - r * .3, x - r * .45, y - r * 1.2, x, y - r * .35);
+      g.bezierCurveTo(x + r * .45, y - r * 1.2, x + r * 1.3, y - r * .3, x, y + r * .8);
+      g.fill(); },
+    star: (x, y, r, col) => { g.fillStyle = col; g.beginPath();
+      for(let i = 0; i < 10; i++){ const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .44 : r;
+        g[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+      g.closePath(); g.fill(); },
+    flower: (x, y, r, col) => { g.fillStyle = col;
+      for(let i = 0; i < 5; i++){ const a = i * Math.PI * 2 / 5;
+        g.beginPath(); g.ellipse(x + Math.cos(a) * r * .58, y + Math.sin(a) * r * .58, r * .46, r * .46, 0, 0, 7); g.fill(); }
+      g.fillStyle = '#ffe08a'; g.beginPath(); g.arc(x, y, r * .34, 0, 7); g.fill(); },
+    bow: (x, y, r, col) => { g.fillStyle = col;
+      g.beginPath(); g.ellipse(x - r * .62, y, r * .6, r * .44, .35, 0, 7); g.fill();
+      g.beginPath(); g.ellipse(x + r * .62, y, r * .6, r * .44, -.35, 0, 7); g.fill();
+      g.beginPath(); g.arc(x, y, r * .3, 0, 7); g.fill(); }
+  };
+  const fn = shapes[BTH.s]; if(!fn) return;
+  const cols = ['#e88ba9', '#c6abeb', '#f3d27e', '#f09fbf'];
+  const spots = [[PAD - 4, PAD + 2, 9], [PW - PAD + 4, PAD + 10, 7], [PAD - 6, PH * .5, 7],
+                 [PW - PAD + 6, PH * .62, 9], [PAD + 10, PH - 30, 7], [PW - PAD - 6, PH - 34, 8]];
+  spots.forEach((p, i) => { g.save(); g.globalAlpha = .92; fn(p[0], p[1], p[2], cols[i % 4]); g.restore(); });
+}
+$('#bthAgain').addEventListener('click', () => {
+  Snd.tap();
+  BTH.shots = [];
+  $('#booth').classList.remove('shot');
+  $('#stripOut').classList.remove('on');
+  paintShotDots();
+  if(BTH.stream) $('#bthShoot').disabled = false;
+});
+/* ในหน้า artifact ต้องเซฟผ่าน claude.use("downloads") ส่วนบน GitHub ใช้ลิงก์ดาวน์โหลดปกติ */
+let dlCap;
+async function getDownloads(){
+  if(dlCap !== undefined) return dlCap;
+  try { dlCap = (window.claude && claude.use) ? await claude.use('downloads') : null; }
+  catch(e){ dlCap = null; }
+  return dlCap;
+}
+getDownloads();
+function blobFromCanvas(c){
+  return new Promise(res => c.toBlob(b => res(b), 'image/png'));
+}
+$('#bthSave').addEventListener('click', async () => {
+  const name = 'photobooth-' + ticketNo() + '.png';
+  const dl = await getDownloads();
+  if(dl && dl.save){
+    try {
+      const blob = await blobFromCanvas(stripCv);
+      await dl.save({ filename: name, data: blob });
+      toast('บันทึกแล้วนะ', 2600); Snd.ding();
+    } catch(e){ toast('ยังไม่ได้บันทึก กดค้างที่รูปแล้วเซฟเองก็ได้', 3400); Snd.lock(); }
+    return;
+  }
+  try {
+    const a = document.createElement('a');
+    a.download = name;
+    a.href = stripCv.toDataURL('image/png');
+    a.click();
+    toast('บันทึกแล้ว ถ้าไม่เจอลองกดค้างที่รูปแล้วเซฟนะ', 3200); Snd.ding();
+  } catch(e){ toast('เซฟไม่ได้ ลองกดค้างที่รูปแล้วบันทึกเองนะ', 3200); Snd.lock(); }
+});
+$('#bthBack').addEventListener('click', () => { Snd.tap(); closeCam(); show('reveal'); });
+$('#toBooth').addEventListener('click', () => {
+  Snd.pop();
+  const b = $('#booth');
+  b.classList.remove('open','shot');
+  $('#stripOut').classList.remove('on');
+  BTH.shots = [];
+  if(!$('#bulbStrip').children.length)
+    $('#bulbStrip').innerHTML = Array.from({ length: 13 },
+      (_, i) => `<i style="animation-delay:${(i * .12).toFixed(2)}s"></i>`).join('');
+  paintChips();
+  show('booth');
+  setTimeout(() => { b.classList.add('open'); Snd.whoosh(); }, 260);
 });
 
 /* ═══════════ 20. BINGO ═══════════ */
