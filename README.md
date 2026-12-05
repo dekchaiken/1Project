@@ -59,3 +59,16 @@ python3 -m http.server 8000
 ## Deploy
 
 เป็นเว็บ static ล้วน อัปขึ้น Vercel, Netlify หรือ GitHub Pages ได้เลย ไม่ต้องตั้งค่าอะไร
+
+## รูปตอนแชร์ลิงก์ กับไอคอน
+
+- `assets/og.png` (1200×630) คือรูปที่ขึ้นตอนแชร์ลิงก์ใน LINE, Facebook, X
+- `assets/icon.png` (512×512) และ `assets/icon-180.png` คือไอคอนสำหรับบันทึกลงหน้าโฮม
+- favicon ฝังเป็น SVG อยู่ใน `index.html` เลย ไม่ต้องโหลดไฟล์เพิ่ม
+- สร้างรูปพวกนี้ใหม่ได้ด้วย `tools/make_images.py` (ต้องมี Pillow)
+
+**ถ้าเปลี่ยนโดเมน** ต้องแก้ URL ใน `<meta property="og:image">`, `og:url` และ
+`<link rel="apple-touch-icon">` ที่หัวไฟล์ `index.html` ด้วย เพราะพวกนี้ต้องเป็น URL
+แบบเต็ม ตัวอ่านลิงก์ของ LINE กับ Facebook ไม่รองรับ path แบบสั้น
+
+ถ้าแชร์ไปแล้วยังเห็นรูปเก่า แปลว่าฝั่งนั้นแคชไว้ ลองเติม `?v=2` ท้ายลิงก์ตอนส่งครั้งแรก
