@@ -10,6 +10,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Itim&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
+/* ── ฟอนต์ลายมือ FH Merry (FontHouse จาก f0nt.com) ──
+   ดาวน์โหลดเอง แล้ววางไฟล์ไว้ที่ assets/fonts/
+   ถ้ายังไม่มีไฟล์ ระบบจะใช้ Itim แทนให้เอง หน้าเว็บไม่พัง */
+@font-face{
+  font-family:"FH Merry";
+  src:url("./assets/fonts/FHMerry-Regular.woff2") format("woff2"),
+      url("./assets/fonts/FHMerry-Regular.ttf") format("truetype");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"FH Merry";
+  src:url("./assets/fonts/FHMerry-Bold.woff2") format("woff2"),
+      url("./assets/fonts/FHMerry-Bold.ttf") format("truetype");
+  font-weight:700;font-style:normal;font-display:swap;
+}
+
 /* ══════════════ 1. TOKENS ══════════════ */
 :root{
   --paper:#fffcfd; --ivory:#fdf4f8; --cream:#fbeef4;
@@ -20,7 +36,7 @@
   --pk-a:#fce4ec; --pk-b:#ded3f7; --pk-ink:#cf6189;
   --sans:"IBM Plex Sans Thai","IBM Plex Sans",system-ui,-apple-system,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,monospace;
-  --hand:"Itim","IBM Plex Sans Thai",cursive;
+  --hand:"FH Merry","Itim","IBM Plex Sans Thai",cursive;
   --handen:"Caveat","Itim",cursive;
   --sh1:0 1px 2px rgba(60,40,70,.05),0 6px 14px -8px rgba(60,40,70,.14);
   --sh2:0 8px 18px -10px rgba(60,40,70,.22),0 26px 50px -28px rgba(60,40,70,.3);
@@ -503,7 +519,7 @@ h3{font-size:17px}
 
 /* welcome back + days together */
 .backnote{
-  display:none;width:100%;max-width:378px;margin-bottom:13px;padding:13px 16px;border-radius:19px;text-align:left;
+  display:none;width:100%;max-width:378px;margin-bottom:9px;padding:11px 14px;border-radius:18px;text-align:left;
   background:linear-gradient(158deg,rgba(255,255,255,.95),var(--pk-a));border:var(--hair);box-shadow:var(--sh2),var(--gl);
   animation:rIn .9s var(--eo) both;
 }
@@ -519,85 +535,93 @@ h3{font-size:17px}
 .daytag b{color:var(--rose-d);font-size:14px;font-weight:700}
 .daytag svg{width:13px;height:13px;color:var(--rose)}
 
-/* reasons: a little spiral notepad you flip page by page */
+/* reasons: a little ring-bound book you open page by page */
 #reasons{justify-content:center}
-.nb{position:relative;width:min(86vw,318px);margin:14px auto 18px;perspective:1500px}
-.nb-rings{position:absolute;left:0;right:0;top:-11px;z-index:14;display:flex;justify-content:space-between;padding:0 20px;pointer-events:none}
-.nb-rings i{width:10px;height:23px;border-radius:6px;
-  background:linear-gradient(180deg,#f3eef7 0%,#cfc7d9 45%,#9e95ae 100%);
+.nb{position:relative;width:min(88vw,332px);margin:16px auto 20px;perspective:1800px;perspective-origin:66% 46%}
+.nb-board{position:absolute;left:14px;right:-7px;top:-7px;bottom:-9px;border-radius:10px 16px 18px 10px;
+  background:linear-gradient(152deg,#f3e2ec,#e4d4e9);box-shadow:var(--sh2)}
+.nb-edge{position:absolute;right:-5px;top:4px;bottom:2px;width:9px;border-radius:0 9px 9px 0;z-index:2;
+  background:repeating-linear-gradient(180deg,#fffdfd 0 2px,#f2e2ea 2px 4px);box-shadow:1px 0 3px rgba(90,60,90,.22)}
+.nb-spine{position:absolute;left:-2px;top:4px;bottom:4px;width:34px;z-index:18;pointer-events:none;
+  display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.nb-spine i{width:27px;height:10px;border-radius:5px;
+  background:linear-gradient(90deg,#f6f2f9 0%,#d3cbdd 42%,#9b92ab 100%);
   box-shadow:0 2px 3px rgba(60,40,70,.3),inset 0 1px 0 rgba(255,255,255,.9)}
-.nb-back{position:absolute;left:5px;right:5px;top:9px;bottom:-8px;border-radius:6px 6px 16px 16px;
-  background:linear-gradient(160deg,#f3e3ec,#e6d6ea);box-shadow:var(--sh2)}
-.nb-stack{position:relative;height:292px;transform-style:preserve-3d}
-.nb-cast{position:absolute;left:0;right:0;top:0;height:100%;z-index:16;pointer-events:none;opacity:0;
-  border-radius:5px 5px 16px 16px;transform-origin:50% 0;
-  background:linear-gradient(180deg,rgba(70,45,80,.4),rgba(70,45,80,.06) 62%,transparent)}
-.nb-stack.turning .nb-cast{animation:castSweep 1.05s ease forwards}
-@keyframes castSweep{0%{opacity:.5;transform:scaleY(.06)}46%{opacity:.34;transform:scaleY(.62)}100%{opacity:0;transform:scaleY(1)}}
-/* a leaf is one sheet, with a front and a back */
-.nb-leaf{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;cursor:pointer;
-  transition:transform .55s var(--eo)}
-.nb-leaf.turn{animation:leafTurn 1.05s cubic-bezier(.4,.02,.26,1) forwards;pointer-events:none;z-index:30}
+.nb-stack{position:relative;height:296px;margin-left:26px;transform-style:preserve-3d}
+.nb-cast{position:absolute;inset:0;z-index:15;pointer-events:none;opacity:0;transform-origin:0 50%;
+  border-radius:3px 15px 15px 3px;
+  background:linear-gradient(90deg,rgba(66,42,76,.42),rgba(66,42,76,.12) 38%,transparent 72%)}
+.nb-stack.turning .nb-cast{animation:castSweep 1.15s cubic-bezier(.36,.02,.28,1) forwards}
+@keyframes castSweep{0%{opacity:.55;transform:scaleX(1)}58%{opacity:.3;transform:scaleX(.42)}100%{opacity:0;transform:scaleX(0)}}
+/* one sheet: a front you read and a blank reverse */
+.nb-leaf{position:absolute;inset:0;cursor:pointer;transform-origin:0% 50%;transform-style:preserve-3d;
+  transition:transform .5s var(--eo)}
+.nb-leaf.turn{animation:leafTurn 1.15s cubic-bezier(.36,.02,.28,1) forwards;pointer-events:none;z-index:30}
 @keyframes leafTurn{
-  0%{transform:rotateX(0) translateZ(0)}
-  18%{transform:rotateX(-20deg) translateZ(18px)}
-  64%{transform:rotateX(-124deg) translateZ(30px)}
-  88%{transform:rotateX(-172deg) translateZ(10px)}
-  100%{transform:rotateX(-179deg) translateZ(1px)}}
-.nb-leaf.rise{animation:leafRise 1.05s var(--eo) forwards}
-@keyframes leafRise{0%{transform:translateY(3px) scale(.987)}100%{transform:none}}
+  0%  {transform:rotateY(0deg) translateZ(0)}
+  26% {transform:rotateY(-40deg) translateZ(16px)}
+  58% {transform:rotateY(-100deg) translateZ(22px)}
+  84% {transform:rotateY(-152deg) translateZ(10px)}
+  100%{transform:rotateY(-172deg) translateZ(0)}}
+.nb-leaf.rise{animation:leafRise 1.15s var(--eo) forwards}
+@keyframes leafRise{0%{transform:translateX(2px) scale(.988)}100%{transform:none}}
 .nb-face{
-  position:absolute;inset:0;border-radius:5px 5px 16px 16px;overflow:hidden;backface-visibility:hidden;
+  position:absolute;inset:0;border-radius:3px 15px 15px 3px;overflow:hidden;backface-visibility:hidden;
   background:
-    repeating-linear-gradient(180deg,transparent 0 26px,rgba(240,169,198,.34) 26px 27px) 0 62px,
-    linear-gradient(162deg,#fffdfd 0%,var(--pk-a) 150%);
-  border:1px solid #f4dfe9;box-shadow:0 14px 26px -16px rgba(90,60,90,.5),inset 0 1px 0 #fff;
+    repeating-linear-gradient(180deg,transparent 0 26px,rgba(240,169,198,.34) 26px 27px) 0 60px,
+    linear-gradient(152deg,#fffdfd 0%,var(--pk-a) 155%);
+  border:1px solid #f4dfe9;box-shadow:0 12px 24px -16px rgba(90,60,90,.5),inset 0 1px 0 #fff;
 }
-.nb-face::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:1.6px;background:#f6a9c6;opacity:.6}
-.nb-face::after{content:"";position:absolute;left:0;right:0;top:0;height:34px;
-  background:linear-gradient(180deg,rgba(90,60,90,.1),transparent)}
-.nb-face.bk{transform:rotateX(180deg) translateZ(1px);
+.nb-face::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:1.6px;background:#f6a9c6;opacity:.6}
+.nb-face::after{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;
+  background:linear-gradient(90deg,rgba(90,60,90,.16),transparent)}
+.nb-face.bk{transform:rotateY(180deg) translateZ(1px);border-radius:15px 3px 3px 15px;
   background:
-    repeating-linear-gradient(180deg,transparent 0 26px,rgba(196,164,182,.28) 26px 27px) 0 62px,
-    linear-gradient(200deg,#fbf3f7 0%,#efe2ea 140%)}
-.bk-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;
-  padding:0 34px 0 46px;opacity:.5}
-.bk-in i{display:block;height:9px;border-radius:99px;background:#d9c3d1;filter:blur(2.6px);opacity:.75}
-.bk-mark{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;color:#e7cddb;opacity:.5}
+    repeating-linear-gradient(180deg,transparent 0 26px,rgba(196,164,182,.26) 26px 27px) 0 60px,
+    linear-gradient(208deg,#fbf3f7 0%,#eee0e9 150%)}
+.nb-face.bk::before{left:auto;right:22px}
+.nb-face.bk::after{left:auto;right:0;background:linear-gradient(270deg,rgba(90,60,90,.16),transparent)}
+.bk-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:0 44px;opacity:.45}
+.bk-in i{display:block;height:9px;border-radius:99px;background:#d6bfcf;filter:blur(2.8px)}
+.bk-mark{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;color:#e8cedc;opacity:.45}
 .bk-mark svg{width:100%;height:100%;display:block}
-/* the sheet darkens as it lifts, then comes back */
-.nb-shade{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;
-  background:linear-gradient(180deg,rgba(60,38,70,.42),rgba(60,38,70,.05) 58%,transparent)}
-.nb-leaf.turn .fr .nb-shade{animation:shadeSweep 1.05s ease forwards}
-@keyframes shadeSweep{0%{opacity:0}34%{opacity:.9}72%{opacity:.5}100%{opacity:0}}
-/* a lifted corner you can see is tappable */
-.curl{position:absolute;right:0;bottom:0;width:34px;height:34px;z-index:8;pointer-events:none;
-  border-bottom-right-radius:16px;transition:width .35s var(--eo),height .35s var(--eo);
-  background:linear-gradient(315deg,#fff 0 46%,rgba(236,186,208,.9) 48%,rgba(246,169,198,.25) 54%,transparent 56%);
-  box-shadow:-3px -3px 7px rgba(90,60,90,.14)}
-.nb-leaf:hover .curl{width:48px;height:48px}
-.nb-leaf.turn .curl{opacity:0}
+/* the sheet shades as it lifts away, the reverse lightens as it arrives */
+.nb-shade{position:absolute;inset:0;z-index:9;pointer-events:none;
+  background:linear-gradient(90deg,rgba(64,40,74,.5) 0%,rgba(64,40,74,.14) 42%,rgba(255,255,255,.3) 100%)}
+.fr .nb-shade{opacity:0}
+.bk .nb-shade{opacity:1;background:linear-gradient(270deg,rgba(64,40,74,.46) 0%,rgba(64,40,74,.1) 46%,transparent 100%)}
+.nb-leaf.turn .fr .nb-shade{animation:shdF 1.15s ease forwards}
+.nb-leaf.turn .bk .nb-shade{animation:shdB 1.15s ease forwards}
+@keyframes shdF{0%{opacity:0}46%{opacity:.85}100%{opacity:1}}
+@keyframes shdB{0%{opacity:1}56%{opacity:.55}100%{opacity:0}}
 .nb-in{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:11px;padding:30px 24px 26px 42px;text-align:center}
+  gap:11px;padding:30px 24px 26px 38px;text-align:center}
 .nb-no{position:absolute;right:16px;bottom:11px;font-family:var(--hand);font-size:14px;color:#c99ab2;z-index:4}
 .nb-t{font-family:var(--hand);font-size:21.5px;line-height:1.7;color:#55455f;letter-spacing:.2px}
-.nb-t.sm{font-size:18px}
 .nb-k{font-family:var(--handen);font-size:16px;font-weight:700;letter-spacing:.6px;color:var(--rose-d);transform:rotate(-2deg)}
 .nb-ico{width:30px;height:30px;color:var(--pk-ink);filter:drop-shadow(0 2px 3px rgba(90,60,90,.2))}
 .nb-ul{width:84px;height:9px;opacity:.85}
 .nb-ul path{fill:none;stroke:var(--rose);stroke-width:2.4;stroke-linecap:round}
 /* washi tape + doodles */
-.tape{position:absolute;z-index:6;width:64px;height:21px;opacity:.8;
+.tape{position:absolute;z-index:6;width:62px;height:20px;opacity:.78;
   background-image:repeating-linear-gradient(46deg,rgba(255,255,255,.55) 0 5px,transparent 5px 10px);
   background-color:var(--tc,#f8c3d8);box-shadow:0 1px 4px rgba(90,60,90,.18)}
-.tape.tl{left:2px;top:20px;transform:rotate(-36deg)}
-.tape.tr{right:2px;top:20px;transform:rotate(36deg);--tc:#d7c6f2}
+.tape.tl{left:6px;top:16px;transform:rotate(-34deg)}
+.tape.tr{right:2px;top:18px;transform:rotate(34deg);--tc:#d7c6f2}
 .doodle{position:absolute;z-index:5;pointer-events:none;opacity:.5}
 .doodle svg{width:100%;height:100%;display:block}
-.d-a{left:16px;top:52px;width:20px;height:20px;color:#f0a8c4;transform:rotate(-16deg)}
-.d-b{right:20px;top:58px;width:16px;height:16px;color:#d7c6f2;transform:rotate(14deg)}
-.d-c{left:46px;bottom:26px;width:18px;height:18px;color:#ffd98a;transform:rotate(9deg)}
-.d-d{right:34px;bottom:34px;width:22px;height:22px;color:#a8dcc3;transform:rotate(-11deg)}
+.d-a{left:30px;top:56px;width:19px;height:19px;color:#f0a8c4;transform:rotate(-16deg)}
+.d-b{right:22px;top:60px;width:16px;height:16px;color:#d7c6f2;transform:rotate(14deg)}
+.d-c{left:42px;bottom:26px;width:17px;height:17px;color:#ffd98a;transform:rotate(9deg)}
+.d-d{right:34px;bottom:36px;width:21px;height:21px;color:#a8dcc3;transform:rotate(-11deg)}
+/* a lifted outer corner, so it reads as tappable */
+.curl{position:absolute;right:0;bottom:0;width:34px;height:34px;z-index:8;pointer-events:none;
+  border-bottom-right-radius:15px;transition:width .35s var(--eo),height .35s var(--eo);
+  background:linear-gradient(315deg,#fff 0 46%,rgba(236,186,208,.9) 48%,rgba(246,169,198,.25) 54%,transparent 56%);
+  box-shadow:-3px -3px 7px rgba(90,60,90,.14)}
+.nb-leaf:hover .curl{width:48px;height:48px}
+.nb-leaf.turn .curl{opacity:0}
 /* a page that is not open yet */
 .nb-lock{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%}
 .scrib{height:10px;border-radius:99px;filter:blur(3.4px);opacity:.6;
@@ -802,32 +826,33 @@ h3{font-size:17px}
 .ticket::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:22px;mix-blend-mode:overlay;
   background:linear-gradient(104deg,transparent 36%,rgba(255,255,255,.82) 50%,transparent 64%);
   background-size:250% 100%;background-position:calc(100% - var(--sx,50%)) 0}
-.t-top{position:relative;padding:22px 24px 17px;background:linear-gradient(135deg,var(--pk-a),var(--pk-b));transition:background .5s}
-.t-top h2{margin:7px 0 2px;font-family:var(--mono);font-size:26px;letter-spacing:1px;font-weight:500}
-.t-top .sub{font-size:13px;color:var(--ink2);font-weight:300}
-.t-ico{position:absolute;right:18px;top:19px;width:34px;height:34px;color:var(--gold-d)}
+.t-top{position:relative;padding:15px 20px 12px;background:linear-gradient(135deg,var(--pk-a),var(--pk-b));transition:background .5s}
+.t-top h2{margin:5px 0 1px;font-family:var(--mono);font-size:23px;letter-spacing:1px;font-weight:500}
+.t-top .sub{font-size:12.3px;color:var(--ink2);font-weight:300}
+.t-ico{position:absolute;right:16px;top:13px;width:30px;height:30px;color:var(--gold-d)}
 .t-stk{position:absolute;right:20px;bottom:-12px;width:28px;height:28px;color:var(--pk-ink);transform:rotate(14deg);
   filter:drop-shadow(0 2px 3px rgba(90,60,90,.25));z-index:3}
 .t-perf{height:0;border-top:1.6px dashed var(--gold);margin:0 20px;opacity:.72}
-.t-body{padding:16px 22px 20px;text-align:left}
-.row{display:flex;justify-content:space-between;gap:12px;font-size:13.2px;padding:8px 0;border-bottom:1px solid #f7e3ea}
+.t-body{padding:11px 18px 14px;text-align:left}
+.ticket.used .t-ask{display:none}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:12.6px;padding:6px 0;border-bottom:1px solid #f7e3ea}
 .row span{color:var(--muted);font-weight:300}
 .row b{font-weight:500;font-family:var(--mono);font-size:12px;text-align:right}
-.t-body label{display:block;font-size:13px;color:var(--muted);margin:15px 0 6px;font-weight:300}
+.t-body label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 5px;font-weight:300}
 .t-body textarea{
-  width:100%;min-height:92px;resize:vertical;font-family:var(--sans);font-size:16px;color:var(--ink);font-weight:300;
+  width:100%;min-height:66px;resize:vertical;font-family:var(--sans);font-size:16px;color:var(--ink);font-weight:300;
   border:1px solid #f6d6e2;border-radius:15px;padding:11px 13px;background:#fff;outline:none;line-height:1.6;
 }
 .t-body textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(235,170,195,.15)}
 .t-body textarea[readonly]{background:#fdf6f9;color:var(--ink2)}
-.t-body .btn{width:100%;margin-top:13px}
-.barcode{height:28px;margin-top:14px;opacity:.55;border-radius:2px;
+.t-body .btn{width:100%;min-height:46px;margin-top:10px}
+.barcode{height:18px;margin-top:9px;opacity:.55;border-radius:2px;
   background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px)}
-.notch{position:absolute;top:calc(50% + 38px);width:26px;height:26px;border-radius:50%;background:var(--ivory);
+.notch{position:absolute;top:calc(50% + 22px);width:26px;height:26px;border-radius:50%;background:var(--ivory);
   transform:translateY(-50%);z-index:2;border:1px solid var(--gold)}
 .notch.l{left:-14px}.notch.r{right:-14px}
 .stamp{
-  position:absolute;top:63%;right:16px;z-index:4;pointer-events:none;opacity:0;
+  position:absolute;bottom:14px;right:16px;z-index:4;pointer-events:none;opacity:0;
   transform:rotate(-14deg) scale(2.3);transition:.5s var(--eb);
   border:2.5px solid var(--rose-d);color:var(--rose-d);font-family:var(--mono);font-weight:700;
   font-size:19px;letter-spacing:3px;padding:4px 13px;border-radius:8px;
@@ -837,20 +862,20 @@ h3{font-size:17px}
 @keyframes tkshake{20%{transform:perspective(900px) translateX(-9px) rotate(-1.6deg)}40%{transform:perspective(900px) translateX(9px) rotate(1.6deg)}60%{transform:perspective(900px) translateX(-5px)}80%{transform:perspective(900px) translateX(4px)}}
 /* sent receipt */
 .sent{
-  display:none;width:100%;max-width:378px;margin-top:14px;padding:16px 18px;border-radius:20px;text-align:left;
+  display:none;width:100%;max-width:378px;margin-top:10px;padding:12px 15px;border-radius:18px;text-align:left;
   background:linear-gradient(160deg,#fffcfd,#f6fbf7);border:1px solid rgba(125,185,150,.5);
   box-shadow:var(--sh2),var(--gl);animation:rIn .9s var(--eo) both;
 }
 .sent.on{display:block}
-.sent-h{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.sent-h{display:flex;align-items:center;gap:8px;margin-bottom:7px}
 .sent-h svg{width:26px;height:26px;color:#4f9e78;flex:0 0 auto}
 .sent-h b{font-size:15px;font-weight:500}
 .sent-q{font-size:14px;line-height:1.66;color:var(--ink);background:#fff;border:1px dashed rgba(235,170,195,.5);
   border-radius:13px;padding:10px 12px;white-space:pre-wrap;word-break:break-word}
-.sent-m{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
-.tip{font-size:11px;color:var(--muted);margin-top:14px;font-family:var(--mono);letter-spacing:.4px}
+.sent-m{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.tip{font-size:11px;color:var(--muted);margin-top:8px;font-family:var(--mono);letter-spacing:.4px}
 .hintchip{
-  display:none;align-items:center;gap:8px;margin:14px auto 0;padding:9px 15px;border-radius:999px;max-width:92%;
+  display:none;align-items:center;gap:8px;margin:9px auto 0;padding:8px 14px;border-radius:999px;max-width:92%;
   background:linear-gradient(140deg,#fff,var(--pk-a));border:1px dashed var(--rose);box-shadow:var(--sh1);
   font-size:12.6px;color:var(--rose-dd);font-weight:400;animation:chipIn .8s var(--eb) both,chipBob 2.6s ease-in-out 1s infinite;
 }
@@ -858,7 +883,7 @@ h3{font-size:17px}
 .hintchip svg{width:14px;height:14px;color:var(--rose-d);flex:0 0 auto;animation:tw 1.8s ease-in-out infinite}
 @keyframes chipIn{from{opacity:0;transform:scale(.7) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes chipBob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-5px) rotate(.6deg)}}
-.nag-msg{min-height:42px;margin-top:12px;font-size:14px;line-height:1.6;color:var(--rose-d);font-weight:500}
+.nag-msg{min-height:28px;margin-top:7px;font-size:14px;line-height:1.6;color:var(--rose-d);font-weight:500}
 .nag-msg.pop{animation:bump .38s ease}
 .nag-bar{width:min(70vw,210px);height:4px;border-radius:99px;background:rgba(235,170,195,.22);margin:0 auto;overflow:hidden;opacity:0;transition:opacity .4s}
 .nag-bar.on{opacity:1}
@@ -1348,7 +1373,7 @@ h3{font-size:17px}
 <!-- ══════════════ 6. TICKET ══════════════ -->
 <section class="screen" id="reveal">
   <div class="kicker" id="rvK">you unlocked a pass</div>
-  <h2 class="gold-text" style="margin:7px 0 14px;font-family:var(--mono);letter-spacing:.5px">Secret Ticket</h2>
+  <h2 class="gold-text" style="margin:5px 0 9px;font-family:var(--mono);letter-spacing:.5px;font-size:22px">Secret Ticket</h2>
   <div class="backnote noflow" id="backNote">
     <div class="bh"><svg id="bnStk" viewBox="0 0 24 24"><use href="#i-heart"/></svg><b>ยินดีต้อนรับกลับมานะ</b></div>
     <p id="bnText"></p>
@@ -1367,11 +1392,11 @@ h3{font-size:17px}
         <div class="t-perf"></div>
         <div class="t-body">
           <div class="row"><span>มอบให้</span><b id="who">เธอ</b></div>
-          <div class="row"><span>ออกโดย</span><b>ฉัน</b></div>
-          <div class="row"><span>หมายเลข</span><b>NO.0001</b></div>
-          <div class="row"><span>อายุตั๋ว</span><b>ไม่มีวันหมดอายุ</b></div>
-          <label for="req">คำขอของเธอ</label>
-          <textarea id="req" placeholder="อยากกินอะไร อยากไปไหน หรืออยากให้ทำอะไร... ขอได้เลย"></textarea>
+          <div class="row"><span>หมายเลข</span><b>NO.0001 · ไม่มีวันหมดอายุ</b></div>
+          <div class="t-ask">
+            <label for="req">คำขอของเธอ</label>
+            <textarea id="req" placeholder="อยากกินอะไร อยากไปไหน หรืออยากให้ทำอะไร... ขอได้เลย"></textarea>
+          </div>
           <button class="btn rose" id="use">ส่งคำขอนี้</button>
           <div class="barcode"></div>
         </div>
@@ -1394,7 +1419,7 @@ h3{font-size:17px}
   </div>
   <div class="nag-msg" id="nagMsg"></div>
   <div class="nag-bar" id="nagBar"><i id="nagFill"></i></div>
-  <div class="brow" style="margin-top:12px">
+  <div class="brow" style="margin-top:9px">
     <button class="btn line sm" id="toReasons">เหตุผลที่เราชอบเธอ<svg class="ic"><use href="#i-heart"/></svg></button>
     <button class="btn line sm" id="toBingo" style="display:none">ดูบิงโกของเรา<svg class="ic"><use href="#i-grid"/></svg></button>
     <button class="btn line sm" id="toFin" style="display:none">หน้าสรุปความทรงจำ</button>
@@ -1424,9 +1449,10 @@ h3{font-size:17px}
   <h2 style="margin:7px 0 3px">เหตุผลที่เราชอบเธอ</h2>
   <p class="muted" style="margin:0 0 2px">สมุดเล่มนี้เขียนเองทุกหน้าเลยนะ</p>
   <div class="nb" id="nb">
-    <div class="nb-back"></div>
-    <div class="nb-rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="nb-board"></div>
+    <div class="nb-edge"></div>
     <div class="nb-stack" id="nbStack"></div>
+    <div class="nb-spine"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   <div class="rs-count" id="rsCount"></div>
   <div class="rs-hint" id="rsHint">แตะหน้ากระดาษเพื่อเปิดหน้าถัดไป</div>
@@ -2743,7 +2769,7 @@ function nbPage(n, depth){
   const el = document.createElement('div');
   el.className = 'nb-leaf';
   el.style.zIndex = 12 - depth;
-  if(depth) el.style.transform = `translateY(${depth * 3}px) scale(${(1 - depth * .013).toFixed(3)})`;
+  if(depth) el.style.transform = `translateX(${depth * 2}px) scale(${(1 - depth * .012).toFixed(3)})`;
   const last = n >= REASONS.length;
   const r = last ? null : REASONS[n];
   const d1 = DOODLE[n % DOODLE.length], d2 = DOODLE[(n + 3) % DOODLE.length], d3 = DOODLE[(n + 5) % DOODLE.length];
@@ -2780,8 +2806,9 @@ function nbPage(n, depth){
       ${last ? '' : '<span class="curl"></span>'}
     </div>
     <div class="nb-face bk">
-      <div class="bk-in"><i style="width:72%"></i><i style="width:86%"></i><i style="width:58%"></i></div>
+      <div class="bk-in"><i style="width:72%"></i><i style="width:88%"></i><i style="width:54%"></i><i style="width:80%"></i></div>
       <span class="bk-mark"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span>
+      <span class="nb-shade"></span>
     </div>`;
   if(depth === 0 && !last) el.addEventListener('click', turnPage);
   return el;
@@ -2822,7 +2849,7 @@ function turnPage(e){
     renderReasons();
     turning = false;
     if(rsI >= REASONS.length){ burst(['#e88ba9','#f0a8c4','#ded3f7'], 46); Snd.ding(); }
-  }, 1020);
+  }, 1120);
 }
 $('#toReasons').addEventListener('click', () => { Snd.tap(); rsI = 0; applyPick(); renderReasons(); show('reasons'); });
 $('#rsBack').addEventListener('click', () => { Snd.tap(); show('reveal'); });
