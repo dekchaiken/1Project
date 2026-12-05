@@ -905,6 +905,40 @@ h3{font-size:17px}
 .ans-i small{display:block;font-size:10.6px;color:var(--muted);margin-bottom:2px}
 .ans-i b{font-family:var(--hand);font-size:17px;font-weight:400;color:var(--ink);line-height:1.45}
 
+/* ══════════════ 17b. ใบคำขอแบบรหัส + หน้าแกะรหัส ══════════════ */
+.am-note{display:flex;gap:7px;align-items:flex-start;margin-top:11px;padding:9px 11px;border-radius:11px;
+  background:#fff6ea;border:1px solid #f0dcb4;text-align:left}
+.am-note svg{flex:0 0 15px;width:15px;height:15px;margin-top:1px;color:#c79a4e}
+.am-note span{font-size:11.8px;line-height:1.5;color:#8a6a3c}
+.am-wrap{display:none;margin-top:9px;max-height:104px;overflow-y:auto;padding:9px 10px;border-radius:10px;
+  background:#2b1f29;text-align:left}
+.am-wrap.on{display:block;animation:lkFade .3s ease both}
+.am-wrap code{font-family:var(--mono);font-size:9.6px;line-height:1.6;color:#ffd9e8;
+  word-break:break-all;white-space:pre-wrap}
+.am-peek{display:block;width:100%;margin-top:8px;border:none;background:none;color:var(--rose-d);
+  font-size:11.6px;cursor:pointer;text-decoration:underline}
+
+#decodeScr{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;
+  padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;
+  background:linear-gradient(176deg,#fffdfa,var(--ivory) 52%,#fbe9f1)}
+#decodeScr.on{display:flex;animation:lkFade .4s ease both}
+.dcd-card{width:min(96vw,430px);border-radius:16px;overflow:hidden;background:#fffdfe;
+  border:1px solid #efc9d8;box-shadow:0 24px 44px -18px rgba(160,70,110,.48);
+  animation:lkIn .7s var(--eb) both}
+.dcd-body{padding:14px 14px 16px}
+.dcd-lead{margin:0 0 8px;font-size:12.6px;color:var(--muted);text-align:left}
+#dcdIn{width:100%;padding:11px 12px;border-radius:11px;border:1px solid #f0cdda;background:#2b1f29;
+  font-family:var(--mono);font-size:11px;line-height:1.6;color:#ffd9e8;resize:vertical;word-break:break-all}
+#dcdIn:focus{outline:none;border-color:var(--rose)}
+.dcd-row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.dcd-out{margin-top:13px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.dcd-head{display:flex;justify-content:space-between;gap:9px;font-family:var(--mono);font-size:10.4px;
+  letter-spacing:1.2px;color:var(--gold-d);padding-bottom:7px;border-bottom:1px dashed #f0d3e0}
+.dcd-bad{padding:10px 12px;border-radius:11px;background:#fff1f4;border:1px solid #f3c6d2;
+  font-size:12.6px;color:var(--rose-d)}
+.dcd-raw{margin-top:7px;padding:9px 11px;border-radius:10px;background:#faf3f6;font-family:var(--mono);
+  font-size:10.4px;color:var(--muted);word-break:break-all}
+
 /* ══════════════ 18. TICKET ══════════════ */
 .tk-wrap{perspective:1200px;width:100%;max-width:378px}
 .tk-flip{animation:tkIn 1.15s var(--eo) both}
@@ -1032,7 +1066,8 @@ h3{font-size:17px}
 }
 .dm-grant.on{display:inline-block;animation:grantIn .6s var(--eb) both}
 @keyframes grantIn{0%{opacity:0;transform:scale(2.4) rotate(-20deg)}100%{opacity:1;transform:scale(1) rotate(-3deg)}}
-.dm-btn{margin-top:22px;opacity:0;pointer-events:none;background:transparent;border:1px solid #ff8fc0;color:#ff8fc0;
+.dm-inner{display:flex;flex-direction:column;align-items:center}
+.dm-btn{margin-top:16px;opacity:0;pointer-events:none;background:transparent;border:1px solid #ff8fc0;color:#ff8fc0;
   border-radius:99px;padding:10px 20px;font-family:var(--mono);font-size:12.5px;cursor:pointer;position:relative;
   transition:opacity .5s ease,background .3s,color .3s}
 .dm-btn.on{opacity:1;pointer-events:auto}
@@ -1638,6 +1673,7 @@ h3{font-size:17px}
     <div class="dm-boot"><i id="dmFill"></i></div>
     <div id="devLines"></div>
     <div class="dm-grant" id="dmGrant">ACCESS GRANTED</div>
+    <button class="dm-btn" id="devDecode">เปิดเครื่องแกะใบคำขอ</button>
     <button class="dm-btn" id="devClose">ปิดโหมดนักพัฒนา</button>
   </div>
 </div>
@@ -1736,9 +1772,31 @@ h3{font-size:17px}
     <div class="kicker" style="margin-top:4px">ใบคำขอของเธอ</div>
     <h2 style="margin:5px 0 10px;font-size:19px">สิ่งที่เธอกรอกไว้</h2>
     <div class="ans-list" id="ansList"></div>
-    <div class="m-btns" style="margin-top:13px">
+    <div class="am-note">
+      <svg viewBox="0 0 24 24"><use href="#i-info"/></svg>
+      <span>ตอนส่ง คำตอบจะถูกแปลงเป็นรหัสก่อนนะ เราต้องเอาไปแกะเอง</span>
+    </div>
+    <div class="am-wrap" id="amWrap"><code id="amHex"></code></div>
+    <button class="am-peek" id="amPeek">ดูหน้าตารหัส</button>
+    <div class="m-btns" style="margin-top:11px">
       <button class="btn line" id="amClose">ปิด</button>
-      <button class="btn rose" id="amCopy">คัดลอกส่งให้เรา</button>
+      <button class="btn rose" id="amCopy">คัดลอกรหัสส่งให้เรา</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DECODE: หน้าสำหรับเราแกะรหัสของเธอ (#decode) ══════════════ -->
+<div id="decodeScr" aria-hidden="true">
+  <div class="dcd-card">
+    <div class="dec-bar"><i></i><i></i><i></i><span>decoder.exe &mdash; ใบคำขอ</span></div>
+    <div class="dcd-body">
+      <p class="dcd-lead">วางรหัสที่เธอส่งมาตรงนี้</p>
+      <textarea id="dcdIn" rows="5" placeholder="SECRET REQUEST ..." spellcheck="false"></textarea>
+      <div class="dcd-row">
+        <button class="btn line sm" id="dcdClr">ล้าง</button>
+        <button class="btn rose sm" id="dcdGo">แกะรหัส</button>
+      </div>
+      <div class="dcd-out" id="dcdOut"></div>
     </div>
   </div>
 </div>
@@ -2824,22 +2882,121 @@ $('#toAns').addEventListener('click', () => {
   Snd.pop();
 });
 $('#amClose').addEventListener('click', () => { $('#aModal').classList.remove('on'); Snd.tap(); });
-$('#amCopy').addEventListener('click', async () => {
-  const txt = 'ใบคำขอตั๋วลับ ' + ticketNo() + '\n'
-    + ASKQ.map((q, i) => S.answers[i] ? '- ' + q.q + '\n  ' + S.answers[i] : '')
-        .filter(Boolean).join('\n');
-  try {
-    await navigator.clipboard.writeText(txt);
-    toast('คัดลอกแล้ว ส่งมาให้เราได้เลย', 2800);
-  } catch(e){
-    const ta = document.createElement('textarea');
-    ta.value = txt; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast('คัดลอกแล้ว ส่งมาให้เราได้เลย', 2800); }
-    catch(e2){ toast('คัดลอกไม่ได้ ลองกดค้างที่ข้อความแล้วคัดลอกเองนะ', 3200); }
-    ta.remove();
-  }
-  Snd.ding();
+$('#amCopy').addEventListener('click', () => {
+  copyText(buildSecret(), 'คัดลอกรหัสแล้ว ส่งมาให้เราแกะเลย');
 });
+$('#amPeek').addEventListener('click', () => {
+  const w = $('#amWrap');
+  const open = w.classList.toggle('on');
+  if(open) $('#amHex').textContent = wrapHex(encodeMsg(
+    ['K1', ticketNo(), (S.name || HER), ...ASKQ.map((_, i) => S.answers[i] || '')].join('|')), 40);
+  $('#amPeek').textContent = open ? 'ซ่อนรหัส' : 'ดูหน้าตารหัส';
+  Snd.tap();
+});
+
+/* ═══════════ 17b. ใบคำขอแบบรหัส ═══════════ */
+/* คำตอบของเธอจะถูกแปลงเป็นเลขฐาน 16 ก่อนส่ง เราต้องเอาไปแกะเอง
+   อักษรไทยเก็บแบบ TIS-620 ไบต์เดียวต่อตัว รหัสเลยสั้นกว่า UTF-8 ครึ่งหนึ่ง
+   ตัวอักษรอื่นที่ไม่เข้าพวก ใส่ 1B นำหน้าแล้วตามด้วยรหัส UTF-16 สองไบต์ */
+const MSG_ESC = 0x1b;
+function encodeMsg(str){
+  const out = [];
+  for(const ch of String(str)){
+    const c = ch.codePointAt(0);
+    if(c >= 0x20 && c < 0x7f) out.push(c);
+    else if(c >= 0x0e01 && c <= 0x0e5b) out.push(c - 0x0e00 + 0xa0);
+    else for(let i = 0; i < ch.length; i++){
+      const u = ch.charCodeAt(i);
+      out.push(MSG_ESC, (u >> 8) & 0xff, u & 0xff);
+    }
+  }
+  return out.map(b => b.toString(16).toUpperCase().padStart(2, '0')).join('');
+}
+/* ดึงเฉพาะก้อนรหัสจริงออกมา ข้อความหัวท้ายมีตัวอักษรที่หน้าตาเหมือนเลขฐาน 16 ปนอยู่
+   เลยตัดด้วยตัวที่ไม่ใช่ฐาน 16 แล้วเลือกก้อนที่ยาวที่สุด */
+function pickHex(raw){
+  const parts = String(raw).split(/[^0-9a-fA-F\s]+/)
+    .map(c => c.replace(/\s+/g, ''))
+    .filter(c => c.length >= 8);
+  if(!parts.length) return String(raw).replace(/[^0-9a-fA-F]/g, '');
+  let best = parts[0];
+  for(const c of parts) if(c.length > best.length) best = c;
+  return best.length % 2 ? best.slice(0, -1) : best;
+}
+function decodeMsg(hex){
+  const h = pickHex(hex);
+  let out = '', i = 0;
+  while(i + 1 < h.length){
+    const b = parseInt(h.slice(i, i + 2), 16); i += 2;
+    if(b === MSG_ESC){
+      const u = parseInt(h.slice(i, i + 4), 16); i += 4;
+      if(!isNaN(u)) out += String.fromCharCode(u);
+    }
+    else if(b >= 0xa1 && b <= 0xfb) out += String.fromCharCode(b - 0xa0 + 0x0e00);
+    else out += String.fromCharCode(b);
+  }
+  return out;
+}
+function wrapHex(h, n = 48){
+  return h.replace(new RegExp('(.{' + n + '})', 'g'), '$1\n').trim();
+}
+function buildSecret(){
+  const clean = t => String(t || '').replace(/[|\r\n]+/g, ' ').trim();
+  const body = ['K1', ticketNo(), clean(S.name || HER), ...ASKQ.map((_, i) => clean(S.answers[i]))].join('|');
+  return 'SECRET REQUEST · NO.' + ticketNo() + '\n'
+    + '--------------------------------\n'
+    + wrapHex(encodeMsg(body)) + '\n'
+    + '--------------------------------\n'
+    + 'เอาไปแกะที่ลิงก์เดิม เติม #decode ต่อท้าย';
+}
+async function copyText(txt, okMsg){
+  try { await navigator.clipboard.writeText(txt); toast(okMsg, 3000); Snd.ding(); return true; }
+  catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch(e2){}
+    ta.remove();
+    if(ok){ toast(okMsg, 3000); Snd.ding(); }
+    else { toast('คัดลอกอัตโนมัติไม่ได้ กดค้างที่รหัสแล้วคัดลอกเองนะ', 3400); Snd.lock(); }
+    return ok;
+  }
+}
+
+/* หน้าแกะรหัส เปิดด้วยการเติม #decode ท้ายลิงก์ */
+function openDecoder(){
+  $('#loader').classList.add('gone');
+  $('#decodeScr').classList.add('on');
+  try { $('#dcdIn').focus(); } catch(e){}
+}
+function runDecode(){
+  const raw = $('#dcdIn').value;
+  const box = $('#dcdOut');
+  const txt = decodeMsg(raw);
+  const p = txt.split('|');
+  if(p[0] !== 'K1'){
+    box.innerHTML = '<div class="dcd-bad">แกะไม่ออก ลองวางรหัสใหม่ทั้งก้อนดูนะ</div>'
+      + (txt ? '<div class="dcd-raw">' + esc(txt.slice(0, 300)) + '</div>' : '');
+    Snd.lock();
+    return;
+  }
+  const rows = ASKQ.map((q, i) => {
+    const a = (p[3 + i] || '').trim();
+    return '<div class="ans-i"><small>' + esc(q.q) + '</small><b>'
+      + (a ? esc(a) : '— เธอข้ามข้อนี้ —') + '</b></div>';
+  }).join('');
+  box.innerHTML = '<div class="dcd-head"><span>ตั๋ว NO.' + esc(p[1] || '—')
+    + '</span><span>ผู้ถือ ' + esc(p[2] || '—') + '</span></div>' + rows;
+  Snd.win();
+}
+$('#dcdGo').addEventListener('click', runDecode);
+$('#devDecode').addEventListener('click', () => {    // ทางลัดสำหรับเรา ไม่ต้องพึ่ง #decode
+  $('#devMode').classList.remove('on');
+  openDecoder();
+  Snd.pop();
+});
+$('#dcdClr').addEventListener('click', () => { $('#dcdIn').value = ''; $('#dcdOut').innerHTML = ''; Snd.tap(); });
 
 /* ═══════════ 18. TICKET ═══════════ */
 $('#who').textContent = HER;
@@ -2934,10 +3091,11 @@ function devRain(){
   }
 }
 async function openDev(){
-  const d = $('#devMode'), box = $('#devLines'), btn = $('#devClose'), grant = $('#dmGrant');
+  const d = $('#devMode'), box = $('#devLines'), btn = $('#devClose'), grant = $('#dmGrant'), dcb = $('#devDecode');
   box.innerHTML = '';
   grant.classList.remove('on');
   btn.classList.remove('on');
+  dcb.classList.remove('on');
   $('#dmFill').style.width = '0%';
   devRain();
   d.classList.add('on');
@@ -2950,7 +3108,7 @@ async function openDev(){
   }
   const lines = [
     { t: '> booting secret_ticket.exe ...', s: 20 },
-    { t: '> ticket NO.0001 · status: used', s: 20 },
+    { t: '> ticket NO.' + ticketNo() + ' · status: ' + (S.ticketUsed ? 'used' : 'unused'), s: 20 },
     { t: '> user: ' + HER, s: 32 },
     { t: '> sticker: ' + S.stk.replace(/^[id]-|^flw-/, '') + ' · theme: ' + S.pap, s: 20 },
     { t: '> พิมพ์ทุกบรรทัดนี้ด้วยมือนะ ไม่ได้ก๊อปมา', s: 26 },
@@ -2969,6 +3127,7 @@ async function openDev(){
   grant.classList.add('on');
   Snd.ding();
   await sleep(500);
+  dcb.classList.add('on');
   btn.classList.add('on');
 }
 $('#devClose').addEventListener('click', () => {
@@ -3264,6 +3423,7 @@ function resumeAt(st){
 }
 (function boot(){
   loadState();
+  if(/decode/.test(location.hash) || /(^|[?&])decode(=|&|$)/.test(location.search)){ openDecoder(); return; }
   applyPick();
   buildTextHeart();
   renderBingo();
