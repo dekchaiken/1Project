@@ -10,20 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Itim&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* ── ฟอนต์ลายมือ FH Merry (FontHouse จาก f0nt.com) ──
-   ดาวน์โหลดเอง แล้ววางไฟล์ไว้ที่ assets/fonts/
-   ถ้ายังไม่มีไฟล์ ระบบจะใช้ Itim แทนให้เอง หน้าเว็บไม่พัง */
+/* ── ฟอนต์ลายมือ JaoSeptember (Paiihomeee By Bann.Fonts) ──
+   มีน้ำหนักเดียว เลยผูกไว้ทั้ง 400 และ 700
+   ถ้าโหลดไฟล์ไม่ได้ จะตกไปใช้ Itim แทนเอง หน้าเว็บไม่พัง */
 @font-face{
-  font-family:"FH Merry";
-  src:url("./assets/fonts/FHMerry-Regular.woff2") format("woff2"),
-      url("./assets/fonts/FHMerry-Regular.ttf") format("truetype");
-  font-weight:400;font-style:normal;font-display:swap;
-}
-@font-face{
-  font-family:"FH Merry";
-  src:url("./assets/fonts/FHMerry-Bold.woff2") format("woff2"),
-      url("./assets/fonts/FHMerry-Bold.ttf") format("truetype");
-  font-weight:700;font-style:normal;font-display:swap;
+  font-family:"JaoSeptember";
+  src:url("./assets/fonts/JaoSeptember.woff2") format("woff2"),
+      url("./assets/fonts/JaoSeptember.ttf") format("truetype");
+  font-weight:400 700;font-style:normal;font-display:swap;
 }
 
 /* ══════════════ 1. TOKENS ══════════════ */
@@ -36,8 +30,8 @@
   --pk-a:#fce4ec; --pk-b:#ded3f7; --pk-ink:#cf6189;
   --sans:"IBM Plex Sans Thai","IBM Plex Sans",system-ui,-apple-system,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,monospace;
-  --hand:"FH Merry","Itim","IBM Plex Sans Thai",cursive;
-  --handen:"Caveat","Itim",cursive;
+  --hand:"JaoSeptember","Itim","IBM Plex Sans Thai",cursive;
+  --handen:"Caveat","JaoSeptember","Itim",cursive;
   --sh1:0 1px 2px rgba(60,40,70,.05),0 6px 14px -8px rgba(60,40,70,.14);
   --sh2:0 8px 18px -10px rgba(60,40,70,.22),0 26px 50px -28px rgba(60,40,70,.3);
   --sh3:0 18px 34px -16px rgba(60,40,70,.3),0 48px 86px -40px rgba(60,40,70,.45);
@@ -597,8 +591,8 @@ h3{font-size:17px}
 @keyframes shdB{0%{opacity:1}56%{opacity:.55}100%{opacity:0}}
 .nb-in{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:11px;padding:30px 24px 26px 38px;text-align:center}
-.nb-no{position:absolute;right:16px;bottom:11px;font-family:var(--hand);font-size:14px;color:#c99ab2;z-index:4}
-.nb-t{font-family:var(--hand);font-size:21.5px;line-height:1.7;color:#55455f;letter-spacing:.2px}
+.nb-no{position:absolute;right:16px;bottom:10px;font-family:var(--hand);font-size:15px;color:#c99ab2;z-index:4}
+.nb-t{font-family:var(--hand);font-size:23px;line-height:1.62;color:#55455f;letter-spacing:.2px}
 .nb-k{font-family:var(--handen);font-size:16px;font-weight:700;letter-spacing:.6px;color:var(--rose-d);transform:rotate(-2deg)}
 .nb-ico{width:30px;height:30px;color:var(--pk-ink);filter:drop-shadow(0 2px 3px rgba(90,60,90,.2))}
 .nb-ul{width:84px;height:9px;opacity:.85}
@@ -628,11 +622,11 @@ h3{font-size:17px}
   background:linear-gradient(90deg,#f2c3d8,#e2cdf0 60%,#f2c3d8)}
 .nb-seal{display:flex;align-items:center;gap:7px;margin-top:5px;padding:6px 14px;border-radius:999px;
   background:#fffcfd;border:1.5px dashed var(--rose);box-shadow:var(--sh1);
-  font-family:var(--hand);font-size:14.5px;color:var(--rose-d);animation:pkSeal 2.8s ease-in-out infinite}
+  font-family:var(--hand);font-size:16px;color:var(--rose-d);animation:pkSeal 2.8s ease-in-out infinite}
 .nb-seal svg{width:15px;height:15px;color:var(--rose-d)}
 .nb-soon{font-family:var(--handen);font-size:15px;font-weight:700;letter-spacing:1px;color:#c99ab2;transform:rotate(-3deg)}
-.rs-hint{font-family:var(--hand);font-size:14px;color:var(--rose-d);margin-top:20px}
-.rs-count{font-family:var(--hand);font-size:14px;color:var(--muted);margin-top:4px}
+.rs-hint{font-family:var(--hand);font-size:15.5px;color:var(--rose-d);margin-top:20px}
+.rs-count{font-family:var(--hand);font-size:15.5px;color:var(--muted);margin-top:4px}
 /* story */
 .story{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;min-height:208px;width:100%}
 .sl{font-size:21px;font-weight:500;line-height:1.5;min-height:32px;color:var(--ink)}
