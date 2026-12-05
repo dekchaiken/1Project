@@ -1613,7 +1613,7 @@ h3{font-size:17px}
     <!-- step 3: question -->
     <div class="st st-q">
       <div class="kicker rose">ช่วยตอบคำถามข้อนี้ก่อนได้มั้ย</div>
-      <h1 class="q">เราจีบแกได้มั้ย?</h1>
+      <h1 class="q">เราจีบเธอได้มั้ย?</h1>
       <p class="muted">ตอบได้แค่สองแบบนะ</p>
       <div class="hint" id="hint"></div>
       <div class="answers" id="answers">
@@ -2863,7 +2863,7 @@ async function startStory(){
   if(id !== typeRun) return;
   $('#sl1').insertAdjacentHTML('beforeend', ' <svg class="ic"><use href="#i-heart"/></svg>');
   await sleep(430);
-  await typeLine($('#sl2'), 'เราขอจีบแกได้มั้ย', 70);
+  await typeLine($('#sl2'), 'เราขอจีบเธอได้มั้ย', 70);
   if(id !== typeRun) return;
   await sleep(330);
   await typeLine($('#sl3'), 'ไม่ต้องรีบตัดสินใจก็ได้นะ', 54);
