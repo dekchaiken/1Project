@@ -257,25 +257,43 @@ h3{font-size:17px}
 }
 #loader.out{opacity:0;transform:scale(1.26);filter:blur(14px);pointer-events:none}
 #loader.gone{display:none}
-.gift{position:relative;width:min(330px,92vw);display:flex;flex-direction:column;align-items:center;gap:2px}
-#txtHeart{position:relative;margin:0;font-family:var(--sans);font-size:clamp(7.6px,2.2vw,9px);line-height:1.18;
-  font-weight:500;white-space:pre;text-align:center;pointer-events:none;user-select:none;
-  transform-origin:50% 50%;animation:hpulse 3.6s ease-in-out infinite}
-#txtHeart span{display:block;min-height:1.18em;color:#d46c95;opacity:.86}
-#txtHeart span:nth-child(3n+2){color:#c25d88;opacity:.9}
-#txtHeart span:nth-child(3n){color:#e58ca9;opacity:.92}
-@keyframes hpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-.ascii-gift{position:relative;z-index:2;margin:0;font-family:var(--mono);
-  font-size:clamp(7.4px,2.42vw,10px);line-height:1.08;letter-spacing:.3px;white-space:pre;
-  filter:drop-shadow(0 9px 11px rgba(160,70,110,.22));animation:agift 5.2s ease-in-out infinite}
-.ascii-gift b{font-weight:400}
-.ag-x{color:#d79ab6}
-.ag-r{color:var(--rose-d);font-weight:600!important;text-shadow:0 0 7px rgba(207,97,137,.34)}
-.ag-b{color:#ad92da;font-weight:600!important;text-shadow:0 0 8px rgba(173,146,218,.42)}
-@keyframes agift{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-8px) rotate(.4deg)}}
+.gift{position:relative;z-index:1;width:min(330px,92vw);display:grid;place-items:center;padding:4px 0 2px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+#txtHeart{position:absolute;left:50%;top:31%;z-index:0;margin:0;font-family:var(--sans);
+  font-size:clamp(7.2px,2.32vw,9.6px);line-height:1.2;font-weight:500;white-space:pre;text-align:center;
+  pointer-events:none;user-select:none;opacity:.11;transform:translate(-50%,-50%);
+  animation:hpulse 7s ease-in-out infinite}
+#txtHeart span{display:block;min-height:1.2em;color:#cf6189}
+#txtHeart span:nth-child(3n+2){color:#b2518f}
+#txtHeart span:nth-child(3n){color:#8d6fc4}
+@keyframes hpulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.045)}}
+
+/* the gift sprite: two stacked layers so the lid can lift on its own */
+.gx{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;
+  filter:drop-shadow(0 12px 10px rgba(170,80,120,.26));animation:gbob 3.8s ease-in-out infinite}
+@keyframes gbob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-6px) scale(.985,1.015)}}
+.gx pre{margin:0;font-family:var(--mono);font-size:clamp(5.6px,2.04vw,8.4px);line-height:.92;
+  letter-spacing:-.14em;white-space:pre;display:block}
+.gx-top{position:relative;z-index:2;transform-origin:50% 100%;animation:lidLift 5.4s ease-in-out infinite}
+@keyframes lidLift{0%,58%,100%{transform:translateY(0) rotate(0)}
+  68%{transform:translateY(-9px) rotate(-2deg)}78%{transform:translateY(-5px) rotate(1.2deg)}88%{transform:translateY(-1px)}}
+.gift.tap .gx{animation:gwig .62s var(--eb)}
+@keyframes gwig{0%,100%{transform:none}25%{transform:rotate(-5deg) scale(1.06)}60%{transform:rotate(4deg) scale(1.03)}}
+.qO{color:#c05d89}.qb{color:#fbbcd3}.qs{color:#f09fbf}.qL{color:#f9a9c6}.ql{color:#eb8cb0}
+.qw{color:#fdd0e1}.qR{color:#f8d18c}.qr{color:#e3b265}.qB{color:#c6abeb}.qo{color:#9a7bcf}.qh{color:#e6daf9}
+
+/* sparkles and the hearts that pop out of the box */
+.spk,.pops{position:absolute;inset:0;pointer-events:none;z-index:4}
+.spk b{position:absolute;font-size:12px;color:var(--gold);opacity:0;animation:twk 2.8s ease-in-out infinite}
+.spk b:nth-child(even){color:#d9b4f0;font-size:10px}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(90deg)}}
+.pops i{position:absolute;left:50%;bottom:48%;font-size:13px;line-height:1;color:var(--rose-d);
+  animation:popUp 1.5s var(--eo) forwards}
+@keyframes popUp{0%{opacity:0;transform:translate(-50%,0) scale(.4)}
+  22%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-104px) scale(1.1) rotate(var(--rz))}}
 
 /* letter lines */
-.letter{width:min(92vw,330px);min-height:92px;display:flex;flex-direction:column;gap:7px;align-items:center;margin-top:2px}
+.letter{position:relative;z-index:1;width:min(92vw,330px);min-height:92px;display:flex;flex-direction:column;gap:7px;align-items:center;margin-top:2px}
 .ll{font-size:16px;font-weight:400;line-height:1.6;color:var(--ink);opacity:0;min-height:26px}
 .ll.in{animation:llIn .8s var(--e) both}
 @keyframes llIn{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
@@ -285,7 +303,7 @@ h3{font-size:17px}
 .cursor::after{content:"";display:inline-block;width:2px;height:1em;background:var(--rose-d);
   margin-left:3px;vertical-align:-2px;animation:cbl .78s steps(2) infinite}
 @keyframes cbl{50%{opacity:0}}
-.ldr-wave{display:flex;align-items:flex-end;gap:10px;margin-top:4px}
+.ldr-wave{position:relative;z-index:1;display:flex;align-items:flex-end;gap:10px;margin-top:4px}
 .ldr-wave .mini{width:78px;height:auto;animation:miniHop 1.5s ease-in-out infinite}
 @keyframes miniHop{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
 .bub{
@@ -293,13 +311,13 @@ h3{font-size:17px}
   font-size:13px;color:var(--ink2);box-shadow:var(--sh1);animation:bubIn .6s var(--eb) both;margin-bottom:16px;white-space:nowrap;
 }
 @keyframes bubIn{from{opacity:0;transform:scale(.6) translateY(8px)}to{opacity:1;transform:none}}
-.ldr-foot{width:min(84vw,250px);margin-top:10px}
+.ldr-foot{position:relative;z-index:1;width:min(84vw,250px);margin-top:10px}
 .ldr-bar{height:5px;border-radius:99px;background:rgba(235,170,195,.2);overflow:hidden;box-shadow:inset 0 1px 2px rgba(90,60,90,.1)}
 .ldr-bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .34s ease-out;
   background:linear-gradient(90deg,#f3b9cb,var(--rose-d) 50%,var(--gold))}
 .ldr-row{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--mono);font-size:10px;
   letter-spacing:2.4px;text-transform:uppercase;color:var(--gold-d)}
-#ldrBtn{margin-top:13px;opacity:0;pointer-events:none;transition:opacity .6s ease}
+#ldrBtn{position:relative;z-index:1;margin-top:13px;opacity:0;pointer-events:none;transition:opacity .6s ease}
 #ldrBtn.on{opacity:1;pointer-events:auto;animation:btnPop .72s var(--eb) both}
 
 /* ══════════════ 10. MASCOT ══════════════ */
@@ -640,10 +658,15 @@ h3{font-size:17px}
 #lock.on{display:flex;animation:lkFade .55s ease both}
 #lock.out{opacity:0;transform:scale(1.2);filter:blur(12px);pointer-events:none}
 @keyframes lkFade{from{opacity:0}to{opacity:1}}
-.lk-pad-art{margin:0;font-family:var(--mono);font-size:10px;line-height:1.08;color:var(--gold-d);white-space:pre;
-  text-align:center;animation:lkSway 3.8s ease-in-out infinite}
-@keyframes lkSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-#lock.ok .lk-pad-art{animation:lkPop .9s var(--eb) both;color:var(--rose-d)}
+.lk-pad-art{margin:0;font-family:var(--mono);font-size:clamp(5.1px,1.92vw,7.7px);line-height:.92;
+  letter-spacing:-.14em;white-space:pre;text-align:center;filter:drop-shadow(0 9px 9px rgba(170,80,120,.24));
+  animation:lkSway 3.8s ease-in-out infinite}
+.lk-pad-art i{font-style:normal}
+.kb{color:#f9b2cc}.ks{color:#eb95b4}.kw{color:#fdd6e4}.kO{color:#c05d89}
+.km{color:#c9b6e4}.kq{color:#e4daf5}.kn{color:#8f74c6}.kk{color:#b2518f}
+@keyframes lkSway{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-5px)}}
+#lock.ok .lk-pad-art{animation:lkPop .9s var(--eb) both}
+.lk-pad-art.bad{animation:lkShake .44s!important}
 @keyframes lkPop{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-7deg)}100%{transform:scale(1.06) rotate(0)}}
 .lk-card{width:min(94vw,352px);text-align:center;padding:20px 18px 18px;border-radius:24px;
   background:linear-gradient(170deg,#fffcfd,var(--pk-a) 150%);border:var(--hair);box-shadow:var(--sh2);
@@ -1177,25 +1200,40 @@ h3{font-size:17px}
 
 <!-- ══════════════ LOADER ══════════════ -->
 <div id="loader">
-  <div class="gift">
-    <div id="txtHeart" aria-hidden="true"></div>
-    <pre class="ascii-gift" aria-hidden="true"><b class="ag-x">          </b><b class="ag-b">  .-'-.     .-'-.</b>
-<b class="ag-x">          </b><b class="ag-b"> /     \   /     \</b>
-<b class="ag-x">          </b><b class="ag-b"> \      '-'      /</b>
-<b class="ag-x">          </b><b class="ag-b">  '-.__( )__.-'</b>
-<b class="ag-x">        +-------</b><b class="ag-r">+</b><b class="ag-x">-</b><b class="ag-r">+</b><b class="ag-x">--------+</b>
-<b class="ag-x">       /       </b><b class="ag-r">/</b><b class="ag-x"> </b><b class="ag-r">/</b><b class="ag-x">        /|</b>
-<b class="ag-x">      /       </b><b class="ag-r">/</b><b class="ag-x"> </b><b class="ag-r">/</b><b class="ag-x">        / |</b>
-<b class="ag-x">     /       </b><b class="ag-r">/</b><b class="ag-x"> </b><b class="ag-r">/</b><b class="ag-x">        /  |</b>
-<b class="ag-x">    /       </b><b class="ag-r">/</b><b class="ag-x"> </b><b class="ag-r">/</b><b class="ag-x">        /   |</b>
-<b class="ag-x">   +-------</b><b class="ag-r">+</b><b class="ag-x">-</b><b class="ag-r">+</b><b class="ag-x">--------+    |</b>
-<b class="ag-x">   |       </b><b class="ag-r">|</b><b class="ag-x"> </b><b class="ag-r">|</b><b class="ag-x">        |    |</b>
-<b class="ag-x">   |-------</b><b class="ag-r">|</b><b class="ag-x">-</b><b class="ag-r">|</b><b class="ag-x">--------|    +</b>
-<b class="ag-x">   |       </b><b class="ag-r">|</b><b class="ag-x"> </b><b class="ag-r">|</b><b class="ag-x">        |   /</b>
-<b class="ag-x">   |       </b><b class="ag-r">|</b><b class="ag-x"> </b><b class="ag-r">|</b><b class="ag-x">        |  /</b>
-<b class="ag-x">   |       </b><b class="ag-r">|</b><b class="ag-x"> </b><b class="ag-r">|</b><b class="ag-x">        | /</b>
-<b class="ag-x">   |       </b><b class="ag-r">|</b><b class="ag-x"> </b><b class="ag-r">|</b><b class="ag-x">        |/</b>
-<b class="ag-x">   +------------------+</b></pre>
+  <div id="txtHeart" aria-hidden="true"></div>
+  <div class="gift" id="gift">
+    <div class="spk" id="spk" aria-hidden="true"></div>
+    <div class="gx" id="gx">
+      <pre class="gx-top" aria-hidden="true"> 
+                <i class="qo">██████</i>                      <i class="qo">██████</i>
+          <i class="qo">██████</i><i class="qh">██████</i><i class="qo">██████</i>          <i class="qo">██████</i><i class="qh">██████</i><i class="qo">██████</i>
+        <i class="qo">██</i><i class="qh">████</i><i class="qo">██████████</i><i class="qh">██</i><i class="qB">██</i><i class="qo">██</i>      <i class="qo">██</i><i class="qB">██</i><i class="qh">██</i><i class="qo">██████████</i><i class="qh">████</i><i class="qo">██</i>
+      <i class="qo">██</i><i class="qh">████</i><i class="qo">██</i>          <i class="qo">██</i><i class="qB">████</i><i class="qo">██</i>  <i class="qo">██</i><i class="qB">████</i><i class="qo">██</i>          <i class="qo">██</i><i class="qh">████</i><i class="qo">██</i>
+      <i class="qo">██</i><i class="qB">████</i><i class="qo">██</i>          <i class="qo">██</i><i class="qB">██████</i><i class="qo">██</i><i class="qB">██████</i><i class="qo">██</i>          <i class="qo">██</i><i class="qB">████</i><i class="qo">██</i>
+      <i class="qo">██</i><i class="qB">████</i><i class="qo">██</i>          <i class="qo">██</i><i class="qB">██████████████</i><i class="qo">██</i>          <i class="qo">██</i><i class="qB">████</i><i class="qo">██</i>
+        <i class="qo">██</i><i class="qB">████</i><i class="qo">██████████</i><i class="qB">██████████████████</i><i class="qo">██████████</i><i class="qB">████</i><i class="qo">██</i>
+          <i class="qo">██████</i><i class="qB">██████</i><i class="qo">██████</i><i class="qB">██████████</i><i class="qo">██████</i><i class="qB">██████</i><i class="qo">██████</i>
+                <i class="qo">██████</i>      <i class="qo">██</i><i class="qB">██</i><i class="qo">██</i><i class="qB">██</i><i class="qo">██</i>      <i class="qo">██████</i>
+    <i class="qO">████████████████████████</i><i class="qo">████</i><i class="qO">██</i><i class="qo">████</i><i class="qO">██████████████████████</i>
+  <i class="qO">██</i><i class="qL">██████</i><i class="qw">████████████</i><i class="qL">████████</i><i class="qR">████</i><i class="qr">██</i><i class="qL">██████████████</i><i class="ql">██████████</i><i class="qO">██</i>
+  <i class="qO">██</i><i class="qL">██████</i><i class="qw">████████████</i><i class="qL">████████</i><i class="qR">████</i><i class="qr">██</i><i class="qL">██████████████</i><i class="ql">██████████</i><i class="qO">██</i>
+  <i class="qO">██</i><i class="qL">██████████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qL">██████████████</i><i class="ql">██████████</i><i class="qO">██</i>
+  <i class="qO">██</i><i class="qL">██████████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qL">██████████████</i><i class="ql">██████████</i><i class="qO">██</i>
+  <i class="qO">██</i><i class="qL">██████████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qL">██████████████</i><i class="ql">██████████</i><i class="qO">██</i>
+    <i class="qO">████</i><i class="qL">██████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qL">██████████████</i><i class="ql">██████</i><i class="qO">████</i></pre>
+      <pre class="gx-bot" aria-hidden="true">        <i class="qO">██</i><i class="qb">████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qb">██████████</i><i class="qs">████████</i><i class="qO">██</i>
+      <i class="qO">██</i><i class="qb">██████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qb">██████████</i><i class="qs">██████████</i><i class="qO">██</i>
+      <i class="qO">██</i><i class="qb">██████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qb">██████████</i><i class="qs">██████████</i><i class="qO">██</i>
+      <i class="qO">██</i><i class="qb">██████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qb">██████████</i><i class="qs">██████████</i><i class="qO">██</i>
+      <i class="qO">██</i><i class="qb">██████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qb">██████████</i><i class="qs">██████████</i><i class="qO">██</i>
+      <i class="qO">██</i><i class="qb">██████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qb">██████████</i><i class="qs">██████████</i><i class="qO">██</i>
+      <i class="qO">██</i><i class="qb">██████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qb">██████████</i><i class="qs">██████████</i><i class="qO">██</i>
+      <i class="qO">██</i><i class="qb">██████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qb">██████████</i><i class="qs">██████████</i><i class="qO">██</i>
+        <i class="qO">██</i><i class="qb">████████████████████</i><i class="qR">████</i><i class="qr">██</i><i class="qb">██████████</i><i class="qs">████████</i><i class="qO">██</i>
+          <i class="qO">████████████████████████████████████████████</i>
+ </pre>
+    </div>
+    <div class="pops" id="pops" aria-hidden="true"></div>
   </div>
 
   <div class="letter" id="letter"></div>
@@ -1628,18 +1666,35 @@ h3{font-size:17px}
 
 <!-- ══════════════ LOCK: code to open the box ══════════════ -->
 <div id="lock" aria-hidden="true">
-  <pre class="lk-pad-art" id="lkArt" aria-hidden="true">       .-----.
-     ,'       ',
-    /  ,-----.  \
-   |  /       \  |
-   | |         | |
- .-+-'         '-+-.
-/                   \
-|        ,---.       |
-|       (  o  )      |
-|        '-|-'       |
-|          |         |
-\___________________/</pre>
+  <pre class="lk-pad-art" id="lkArt" aria-hidden="true"> 
+ 
+                  <i class="kn">██████</i>
+              <i class="kn">████</i><i class="kq">██</i><i class="km">████</i><i class="kn">████</i>
+            <i class="kn">██</i><i class="kq">████</i><i class="kn">██████</i><i class="km">████</i><i class="kn">██</i>
+            <i class="kn">██</i><i class="kq">██</i><i class="kn">██</i>      <i class="kn">██</i><i class="km">██</i><i class="kn">██</i>
+            <i class="kn">████</i>          <i class="kn">████</i>
+          <i class="kn">██</i><i class="km">██</i><i class="kn">██</i>          <i class="kn">██</i><i class="km">██</i><i class="kn">██</i>
+          <i class="kn">██</i><i class="km">██</i><i class="kn">██</i>          <i class="kn">██</i><i class="km">██</i><i class="kn">██</i>
+          <i class="kn">██</i><i class="km">████</i><i class="kn">██</i>      <i class="kn">██</i><i class="km">████</i><i class="kn">██</i>
+          <i class="kn">██</i><i class="km">██████</i><i class="kn">██████</i><i class="km">██████</i><i class="kn">██</i>
+          <i class="kn">██████████████████████</i><i class="kO">██</i>
+        <i class="kO">██</i><i class="kb">████████████████████</i><i class="ks">████</i><i class="kO">██</i>
+      <i class="kO">██</i><i class="kw">██████████</i><i class="kb">████████████</i><i class="ks">██████</i><i class="kO">██</i>
+    <i class="kO">██</i><i class="kb">██</i><i class="kw">██████████</i><i class="kb">████████████</i><i class="ks">████████</i><i class="kO">██</i>
+    <i class="kO">██</i><i class="kb">████████████████████████</i><i class="ks">████████</i><i class="kO">██</i>
+    <i class="kO">██</i><i class="kb">████████████</i><i class="kk">██████</i><i class="kb">██████</i><i class="ks">████████</i><i class="kO">██</i>
+    <i class="kO">██</i><i class="kb">██████████</i><i class="kk">██████████</i><i class="kb">████</i><i class="ks">████████</i><i class="kO">██</i>
+    <i class="kO">██</i><i class="kb">██████████</i><i class="kk">██████████</i><i class="kb">████</i><i class="ks">████████</i><i class="kO">██</i>
+    <i class="kO">██</i><i class="kb">██████████</i><i class="kk">██████████</i><i class="kb">████</i><i class="ks">████████</i><i class="kO">██</i>
+    <i class="kO">██</i><i class="kb">████████████</i><i class="kk">██████</i><i class="kb">██████</i><i class="ks">████████</i><i class="kO">██</i>
+    <i class="kO">██</i><i class="kb">████████████</i><i class="kk">██████</i><i class="kb">██████</i><i class="ks">████████</i><i class="kO">██</i>
+    <i class="kO">██</i><i class="kb">████████████</i><i class="kk">██████</i><i class="kb">██████</i><i class="ks">████████</i><i class="kO">██</i>
+    <i class="kO">██</i><i class="kb">████████████</i><i class="kk">██████</i><i class="kb">██████</i><i class="ks">████████</i><i class="kO">██</i>
+    <i class="kO">██</i><i class="kb">████████████████████████</i><i class="ks">████████</i><i class="kO">██</i>
+      <i class="kO">██</i><i class="kb">██████████████████████</i><i class="ks">██████</i><i class="kO">██</i>
+        <i class="kO">██</i><i class="kb">████████████████████</i><i class="ks">████</i><i class="kO">██</i>
+          <i class="kO">████████████████████████</i>
+ </pre>
   <div class="lk-card">
     <div class="kicker rose">locked</div>
     <h2>กล่องนี้ล็อกไว้นะ</h2>
@@ -1977,10 +2032,10 @@ const HEART_WORDS = ['เราชอบเธอ','I love you','Je t’aime','I
 function buildTextHeart(){
   const el = $('#txtHeart');
   if(!el) return;
-  const W = 46, H = 17, stream = HEART_WORDS.join('  ') + '  ';
+  const W = 52, H = 19, stream = HEART_WORDS.join('  ') + '  ';
   let k = 0, html = '';
   for(let r = 0; r < H; r++){
-    const y = 1.33 - r * (2.36 / (H - 1));   // lobes peak near 1.25, the tip is near -1
+    const y = 1.34 - r * (2.4 / (H - 1));   // lobes peak near 1.25, the tip is near -1
     let row = '';
     for(let c = 0; c < W; c++){
       const x = c * (2.6 / (W - 1)) - 1.3;
@@ -1991,6 +2046,36 @@ function buildTextHeart(){
   }
   el.innerHTML = html;
 }
+const SPARK = ['✦','✧','·','✦','✧','·','✦'];
+(function(){
+  const box = $('#spk');
+  if(!box) return;
+  const spots = [[6,16],[88,12],[3,54],[93,58],[16,84],[82,86],[50,4]];
+  box.innerHTML = spots.map((p, i) =>
+    `<b style="left:${p[0]}%;top:${p[1]}%;animation-delay:${(i * .43).toFixed(2)}s">${SPARK[i]}</b>`).join('');
+})();
+function popHearts(n = 3){
+  const box = $('#pops');
+  if(!box) return;
+  for(let i = 0; i < n; i++){
+    const el = document.createElement('i');
+    el.textContent = '♥';
+    el.style.setProperty('--dx', (Math.random() * 86 - 43).toFixed(0) + 'px');
+    el.style.setProperty('--rz', (Math.random() * 60 - 30).toFixed(0) + 'deg');
+    el.style.animationDelay = (i * .12).toFixed(2) + 's';
+    el.style.color = ['#cf6189','#e88ba9','#b79bdd','#f3d27e'][i % 4];
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 1900);
+  }
+}
+setInterval(() => { if(!$('#loader').classList.contains('gone')) popHearts(3); }, 5400);
+$('#gift').addEventListener('click', () => {
+  const g = $('#gift');
+  g.classList.remove('tap'); void g.offsetWidth; g.classList.add('tap');
+  setTimeout(() => g.classList.remove('tap'), 700);
+  popHearts(6);
+  Snd.pop();
+});
 async function runLoader(){
   const steps = ['เตรียมกล่อง','ใส่หัวใจลงไป','ผูกโบว์ให้เรียบร้อย','เสร็จแล้ว'];
   const bar = $('#barFill'), pct = $('#ldrPct'), stp = $('#ldrStep'), box = $('#letter');
@@ -2041,7 +2126,7 @@ const HINTS = [
   'ใบ้ให้อีกนิด สองตัวแรกคือ 26 ที่เหลือเป็นเดือนกับปีของวันนั้น'
 ];
 const BADLINES = ['ยังไม่ใช่นะ ลองอีกที','เกือบแล้วมั้ง (ไม่รู้เหมือนกัน)','ใจเย็นๆ คิดถึงวันนั้นสิ','ผิดแล้วน้า แต่ไม่หักคะแนน'];
-const OPEN_LOCK = "        .-----.\n      ,'       ',\n     /  ,-----.  \\\n    |  /       \\  |\n    | |         | |\n    '-'         '-'\n .-----------------.\n/                   \\\n|        ,---.       |\n|       (     )      |\n|        '---'       |\n|                    |\n\\___________________/";
+const OPEN_LOCK = "                        <i class=\"kn\">██████</i>\n                    <i class=\"kn\">████</i><i class=\"kq\">██</i><i class=\"km\">████</i><i class=\"kn\">████</i>\n                  <i class=\"kn\">██</i><i class=\"kq\">████</i><i class=\"kn\">██████</i><i class=\"km\">████</i><i class=\"kn\">██</i>\n                  <i class=\"kn\">██</i><i class=\"kq\">██</i><i class=\"kn\">██</i>      <i class=\"kn\">██</i><i class=\"km\">██</i><i class=\"kn\">██</i>\n                  <i class=\"kn\">████</i>          <i class=\"kn\">████</i>\n                <i class=\"kn\">██</i><i class=\"kq\">██</i><i class=\"kn\">██</i>          <i class=\"kn\">██</i><i class=\"km\">██</i><i class=\"kn\">██</i>\n                <i class=\"kn\">██</i><i class=\"kq\">██</i><i class=\"kn\">██</i>          <i class=\"kn\">██</i><i class=\"km\">██</i><i class=\"kn\">██</i>\n                <i class=\"kn\">██</i><i class=\"kq\">██</i><i class=\"kn\">██</i>          <i class=\"kn\">██</i><i class=\"km\">██</i><i class=\"kn\">██</i>\n                <i class=\"kn\">██████</i>          <i class=\"kn\">██</i><i class=\"km\">██</i><i class=\"kn\">██</i>\n                                <i class=\"kn\">██</i><i class=\"km\">██</i><i class=\"kn\">██</i>\n                                <i class=\"kn\">██████</i>\n          <i class=\"kO\">████████████████████████</i>\n        <i class=\"kO\">██</i><i class=\"kb\">████████████████████</i><i class=\"ks\">████</i><i class=\"kO\">██</i>\n      <i class=\"kO\">██</i><i class=\"kw\">██████████</i><i class=\"kb\">████████████</i><i class=\"ks\">██████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">██</i><i class=\"kw\">██████████</i><i class=\"kb\">████████████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████████████████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████</i><i class=\"kk\">██████</i><i class=\"kb\">██████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">██████████</i><i class=\"kk\">██████████</i><i class=\"kb\">████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">██████████</i><i class=\"kk\">██████████</i><i class=\"kb\">████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">██████████</i><i class=\"kk\">██████████</i><i class=\"kb\">████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████</i><i class=\"kk\">██████</i><i class=\"kb\">██████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████</i><i class=\"kk\">██████</i><i class=\"kb\">██████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████</i><i class=\"kk\">██████</i><i class=\"kb\">██████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████</i><i class=\"kk\">██████</i><i class=\"kb\">██████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n    <i class=\"kO\">██</i><i class=\"kb\">████████████████████████</i><i class=\"ks\">████████</i><i class=\"kO\">██</i>\n      <i class=\"kO\">██</i><i class=\"kb\">██████████████████████</i><i class=\"ks\">██████</i><i class=\"kO\">██</i>\n        <i class=\"kO\">██</i><i class=\"kb\">████████████████████</i><i class=\"ks\">████</i><i class=\"kO\">██</i>\n          <i class=\"kO\">████████████████████████</i>\n ";
 let lkBuf = '', lkHintI = 0, lkTry = 0;
 function paintDots(){
   $('#lkDots').innerHTML = Array.from({ length: 6 },
@@ -2071,7 +2156,7 @@ $('#kpad').addEventListener('click', e => {
 function tryCode(){
   if(lkBuf === CODE){
     $('#lock').classList.add('ok');
-    $('#lkArt').textContent = OPEN_LOCK;
+    $('#lkArt').innerHTML = OPEN_LOCK;
     $('#lkMsg').textContent = 'ถูกต้อง! วันนั้นเราก็จำได้เหมือนกัน';
     $('#lkMsg').classList.add('g');
     $('#dec').classList.remove('on');
@@ -2088,9 +2173,10 @@ function tryCode(){
     Snd.lock();
     $('#lkMsg').classList.remove('g');
     $('#lkMsg').textContent = BADLINES[(lkTry - 1) % BADLINES.length];
-    const el = $('#lock');
+    const el = $('#lock'), art = $('#lkArt');
     el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad');
-    setTimeout(() => el.classList.remove('bad'), 500);
+    art.classList.remove('bad'); void art.offsetWidth; art.classList.add('bad');
+    setTimeout(() => { el.classList.remove('bad'); art.classList.remove('bad'); }, 520);
     lkBuf = ''; paintDots();
     if(lkTry === 2) $('#dec').classList.add('on');   // ลองผิดสองครั้ง เปิดเครื่องถอดรหัสให้เอง
   }
